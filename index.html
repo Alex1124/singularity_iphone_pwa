@@ -1,70 +1,2169 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10151e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>奇點・精神修煉</title><style>
-:root{color-scheme:dark;--bg:#10151e;--panel:#192330;--line:#344152;--fg:#eff5f9;--muted:#aab8c8;--gold:#e2c38a;--green:#98d9c0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#24354a 0,var(--bg) 45%);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}main{max-width:640px;margin:auto;padding:calc(24px + env(safe-area-inset-top)) 18px calc(35px + env(safe-area-inset-bottom))}h1{font-size:30px;letter-spacing:.12em;margin:4px 0}h2{font-size:19px;margin:0 0 12px}p{margin:8px 0}small,.muted{color:var(--muted);font-size:13px}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.22em}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin:16px 0}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 5px}select,input,textarea,button{font:inherit;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#111b27;color:var(--fg);padding:10px 12px}select,input,textarea{width:100%}button{cursor:pointer;touch-action:manipulation;font-weight:600}button:disabled{opacity:.4;cursor:default}.primary{background:var(--gold);color:#18202a;border:none}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:0}.ring{position:relative;width:184px;height:184px;margin:12px auto}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.clock{font-size:38px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.1}.step{color:var(--gold);font-size:13px;letter-spacing:.08em}.script{min-height:92px;background:#111b27;border-radius:12px;padding:14px;font-size:17px}.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:12px 0}.chips span{height:4px;border-radius:5px;background:var(--line)}.chips .done{background:var(--green)}.chips .active{background:var(--gold)}.notice{color:var(--gold);font-size:13px;min-height:22px}summary{cursor:pointer;color:var(--gold)}.record{padding:10px 0;border-bottom:1px solid var(--line)}.record:last-child{border:0}a{color:var(--green)}.hidden{display:none}.check{display:flex;gap:8px;align-items:center}.check input{width:20px;min-height:20px;accent-color:var(--gold)}.smallbtn{font-size:13px;min-height:40px}.steps{margin:8px 0;padding-left:1.5em}.steps li{margin:6px 0}header{text-align:center}.sigil{width:68px;height:68px;margin:auto;display:block}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
-</style></head><body><main><header><svg class="sigil" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#e2c38a"><circle cx="50" cy="50" r="43" opacity=".35"/><circle cx="50" cy="50" r="32"/><circle cx="50" cy="50" r="17" opacity=".7"/><path d="M50 7V93M7 50H93M20 20L80 80M20 80L80 20" opacity=".3"/></g><circle cx="50" cy="50" r="5" fill="#e2c38a"/></svg><div class="eyebrow">SINGULARITY · 1.0</div><h1>奇點精神修煉</h1><p class="muted">構建 · 覺察 · 驗證 · 歸一</p></header>
-<section class="panel"><h2>選擇修煉課程</h2><label for="rank">大境界</label><select id="rank"></select><label for="lesson">小境界</label><select id="lesson"></select><div class="row"><div><label for="duration">修煉時長</label><select id="duration"><option value="5">5 分鐘 · 快速</option><option value="10" selected>10 分鐘 · 標準</option><option value="20">20 分鐘 · 完整</option></select></div><div><label for="rate">語速</label><select id="rate"><option value="0.75">慢</option><option value="0.88" selected>舒緩</option><option value="1">自然</option></select></div></div><label for="voice">朗讀聲音</label><select id="voice"><option value="">系統中文（zh-TW）</option></select><div class="row" style="margin-top:10px"><button id="preview" class="smallbtn">試聽聲音</button><button id="rest" class="smallbtn">休息課 · 5 分鐘</button></div><p id="target" class="muted"></p><p class="muted">建議先從入門開始。保持螢幕開啟；練習可以坐著、睜眼，不須屏息。</p></section>
-<section class="panel" aria-label="修煉播放器"><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#344152" stroke-width="3"/><circle id="progress" cx="50" cy="50" r="44" fill="none" stroke="#e2c38a" stroke-width="3" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="276.46"/></svg><div class="center"><div id="phase" class="step">準備就緒</div><div id="clock" class="clock">10:00</div><div id="phaseTime" class="muted">剩餘總時間</div></div></div><div class="chips" id="chips"></div><div id="script" class="script">選擇境界後，按下開始修煉。語音會在每個階段開始時朗讀，並留出安靜練習的時間。</div><div id="notice" class="notice" role="status"></div><div class="row"><button id="start" class="primary">開始修煉</button><button id="pause" disabled>暫停</button></div><div class="row" style="margin-top:8px"><button id="repeat" disabled class="smallbtn">重聽指引</button><button id="stop" disabled class="smallbtn">結束修煉</button></div><label class="check"><input type="checkbox" id="quiet">靜音模式（只顯示文字）</label><details><summary>查看本次完整語音流程</summary><ol id="outline" class="steps"></ol></details></section>
-<section id="verifyPanel" class="panel hidden"><h2>修煉試煉</h2><p id="testInfo" class="muted"></p><p id="question" class="script"></p><div id="studyControls" class="row"><button id="studyDone" class="primary">已記住，開始作答</button></div><div id="answers" class="row"></div><p id="testStatus" class="muted"></p><button id="newTest" class="smallbtn">重新出題</button></section>
-<section class="panel"><h2>修煉日誌</h2><p class="muted" id="logContext">可在練習結束後填寫；測驗結果會在完成時帶入。</p><div class="row"><div><label for="focus">專注程度（0–10）</label><input id="focus" type="number" min="0" max="10" value="5" inputmode="numeric"></div><div><label for="comfort">不適程度（0–10）</label><input id="comfort" type="number" min="0" max="10" value="0" inputmode="numeric"></div></div><label for="notes">發現、失敗原因與下次調整</label><textarea id="notes" rows="3" placeholder="例如：前後方向容易混淆，下次只練 Z 軸。"></textarea><div class="row" style="margin-top:12px"><button id="save" class="primary" disabled>儲存本次紀錄</button><button id="export" class="smallbtn">匯出 JSON</button></div><div id="history" style="margin-top:12px"></div></section>
-<section class="panel"><h2>使用界線</h2><p class="muted">奇點、精神能量與維度是想像模型的名稱，不是物理能力。測驗只衡量指定任務的表現，不能證明超自然能力。不要以修煉代替睡眠、強迫屏息或追求失去身體感。若頭暈、心悸、焦慮或現實感降低，請結束練習、睜眼休息；持續不適時尋求專業協助。</p><p id="offline" class="muted"></p></section><footer class="muted" style="text-align:center">本機紀錄 · 無帳號 · 無 AI API · 2026.12</footer></main>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1018">
+<meta name="description" content="奇點・精神修煉 20261213ver：20 課＋休息課、六種 AI 自然語音、3D 空間冥想動畫、試煉與本機修煉日誌。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<!-- apple-touch-icon 引用儲存庫根目錄既有的 icon-192.png（純文字封裝不含 png） -->
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="奇點修煉">
+<title>奇點・精神修煉 20261213ver</title>
+<style>
+:root{
+  --bg:#0b1018; --bg2:#131e2e; --panel:rgba(24,35,51,.82); --panel2:#111b27;
+  --line:#324357; --fg:#eff5f9; --muted:#a7b7c9; --gold:#e6c98f; --gold2:#c9a45c;
+  --green:#98d9c0; --cyan:#8fd3e8; --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--fg);font:16px/1.65 "PingFang TC","Noto Sans TC","Microsoft JhengHei",-apple-system,BlinkMacSystemFont,sans-serif;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -5%, #263b57 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 85% 30%, rgba(143,211,232,.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 10% 70%, rgba(230,201,143,.05) 0%, transparent 60%),
+    var(--bg);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  min-height:100vh}
+main{max-width:680px;margin:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 40px}
+header{text-align:center;padding:6px 0 2px}
+.sigil{width:62px;height:62px;display:block;margin:auto;filter:drop-shadow(0 0 14px rgba(230,201,143,.45))}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.34em;margin-top:8px}
+h1{font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;font-size:30px;letter-spacing:.14em;margin:4px 0 2px;font-weight:700}
+.tagline{color:var(--muted);margin:0;font-size:14px;letter-spacing:.18em}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:16px 0;backdrop-filter:blur(6px)}
+h2{font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;font-size:19px;margin:0 0 6px;letter-spacing:.06em}
+p{margin:8px 0}
+small,.muted{color:var(--muted);font-size:13px}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 5px}
+select,input,textarea,button{font:inherit;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);padding:10px 12px}
+select,input,textarea{width:100%}
+button{cursor:pointer;touch-action:manipulation;font-weight:600;transition:filter .15s,transform .1s}
+button:active{transform:scale(.985)}
+button:disabled{opacity:.38;cursor:default;transform:none}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.primary{background:linear-gradient(180deg,#f0d5a0,var(--gold));color:#1c2430;border:none;box-shadow:0 4px 18px rgba(230,201,143,.25)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1;min-width:0}
+.smallbtn{font-size:13px;min-height:44px}
+/* ---- meditation stage ---- */
+.stage{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 46%,#1b2c44 0%,#0d1624 62%,#090f18 100%);border:1px solid #2b3d55}
+.stage canvas{display:block;width:100%;aspect-ratio:1/1;max-height:540px}
+#stage3d{position:absolute;inset:0;width:100%;height:100%;display:none}
+.stage.mode-3d #stage3d{display:block;touch-action:none;cursor:grab}
+.stage.mode-3d #stage3d:active{cursor:grabbing}
+.stage.mode-3d #stage{visibility:hidden}
+.space-bar{margin-top:10px}
+.space-hint{min-height:24px;color:var(--gold);font-size:14px;line-height:1.55}
+.space-controls{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.space-controls button{flex:1 1 auto;padding:8px 2px;font-size:13px;white-space:nowrap}
+.space-controls .zoom{flex:0 0 40px;font-size:18px}
+.space-controls button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.axis-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:7px;font-size:12px;color:var(--muted)}
+.axis-legend .ax-x{color:#f0b46a}.axis-legend .ax-y{color:var(--cyan)}.axis-legend .ax-z{color:var(--green)}
+.stage-ui{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 16px;pointer-events:none;background:linear-gradient(transparent,rgba(6,10,16,.72))}
+.phase-name{color:var(--gold);font-size:13px;letter-spacing:.1em;white-space:nowrap}
+.clock{font-size:34px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.1}
+.phase-time{color:var(--muted);font-size:12px;text-align:right;max-width:52%}
+.breath-cue{position:absolute;top:14px;left:0;right:0;text-align:center;pointer-events:none;color:rgba(239,245,249,.92);font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;font-size:17px;letter-spacing:.5em;text-indent:.5em;text-shadow:0 1px 12px rgba(0,0,0,.8);opacity:0;transition:opacity .6s}
+.breath-cue.on{opacity:1}
+.subtitle{position:absolute;left:16px;right:16px;bottom:74px;text-align:center;pointer-events:none;
+  font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;font-size:19px;line-height:1.6;color:#fff6e0;
+  text-shadow:0 1px 14px rgba(0,0,0,.9),0 0 34px rgba(0,0,0,.7);opacity:0;transition:opacity .9s}
+.subtitle.on{opacity:1}
+.rest-on{background:linear-gradient(180deg,#bfe6d4,#98d9c0)!important;color:#16302a!important;border:none}
+.wake-note{font-size:12px;color:var(--muted);margin-top:2px;min-height:18px}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:12px 0 4px}
+.chips span{height:4px;border-radius:5px;background:var(--line);transition:background .4s}
+.chips .done{background:var(--green)}
+.chips .active{background:var(--gold);box-shadow:0 0 8px rgba(230,201,143,.7)}
+.chip-labels{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;white-space:nowrap}
+.chip-labels .active{color:var(--gold)}
+.script{min-height:86px;background:var(--panel2);border:1px solid #22334a;border-radius:12px;padding:14px 16px;font-size:17px;line-height:1.9}
+.script .sent{border-radius:6px;padding:1px 2px;transition:background .3s,color .3s}
+.script .sent.speaking{background:rgba(230,201,143,.20);color:#fff3da}
+.script .sent.spoken{color:var(--muted)}
+.notice{color:var(--gold);font-size:13px;min-height:22px;margin-top:6px}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;margin:2px 0;cursor:pointer;color:var(--fg);font-size:15px}
+.check input{width:22px;height:22px;min-height:22px;accent-color:var(--gold);flex:none}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:6px}
+summary{cursor:pointer;color:var(--gold);min-height:44px;display:flex;align-items:center}
+.steps{margin:8px 0;padding-left:1.5em}
+.steps li{margin:6px 0;color:var(--muted);font-size:14px}
+.steps b{color:var(--fg);font-weight:500}
+.hidden{display:none!important}
+.record{padding:10px 0;border-bottom:1px solid var(--line)}
+.record:last-child{border:0}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.answers button{min-height:52px;font-size:16px}
+.study-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.study-grid div{background:var(--panel2);border:1px solid #22334a;border-radius:10px;padding:10px;text-align:center;font-size:16px}
+.study-grid small{display:block;color:var(--gold);font-size:11px;letter-spacing:.1em}
+.voice-hint{font-size:12px;color:var(--green);margin-top:5px;min-height:18px}
+.voice-note{font-size:12px;color:var(--muted);line-height:1.7;margin:4px 0 0}
+.voice-note p{margin:6px 0}
+.voice-note strong{color:var(--fg);font-weight:600}
+footer{text-align:center;margin-top:8px}
+body.focus-mode .hide-in-focus{display:none}
+body.focus-mode main{max-width:860px}
+body.focus-mode .stage canvas{max-height:min(78vh,720px)}
+@media (max-width:560px){
+  .settings-row>div:first-child{flex:1 1 100%}
+  .settings-row>div{flex:1 1 40%}
+  select{padding:10px 8px;font-size:15px}
+}
+@media (max-width:420px){
+  h1{font-size:26px}
+  .clock{font-size:28px}
+  .toggles{grid-template-columns:1fr}
+  .script{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header class="hide-in-focus">
+  <svg class="sigil" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#e6c98f"><circle cx="50" cy="50" r="43" opacity=".35"/><circle cx="50" cy="50" r="32"/><circle cx="50" cy="50" r="17" opacity=".7"/><path d="M50 7V93M7 50H93M20 20L80 80M20 80L80 20" opacity=".3"/></g><circle cx="50" cy="50" r="5" fill="#e6c98f"/></svg>
+  <div class="eyebrow">SINGULARITY · 20261213ver</div>
+  <h1>奇點・精神修煉</h1>
+  <p class="tagline">構建 · 覺察 · 驗證 · 歸一</p>
+</header>
+
+<section class="panel hide-in-focus" aria-label="選擇修煉課程">
+  <h2>選擇修煉課程</h2>
+  <label for="rank">大境界</label><select id="rank"></select>
+  <label for="lesson">小境界</label><select id="lesson"></select>
+  <div class="row settings-row">
+    <div><label for="duration">修煉時長</label>
+      <select id="duration"><option value="5">5 分鐘 · 快速</option><option value="10" selected>10 分鐘 · 標準</option><option value="20">20 分鐘 · 完整</option></select></div>
+    <div><label for="rate">語速</label>
+      <select id="rate"><option value="0.7">很慢 0.70×</option><option value="0.78">慢 0.78×</option><option value="0.86" selected>舒緩 0.86×</option><option value="0.95">自然 0.95×</option><option value="1.02">稍快 1.02×</option></select></div>
+    <div><label for="pitch">音高</label>
+      <select id="pitch"><option value="0.92">低沉 0.92</option><option value="0.95" selected>自然 0.95</option><option value="0.98">明亮 0.98</option></select></div>
+  </div>
+  <label for="voice">朗讀聲音</label>
+  <select id="voice">
+    <optgroup label="AI 自然語音（20-30 歲年輕音色）">
+      <option value="__ai_arbor__" selected>Arbor 風格・隨和百搭</option>
+      <option value="__ai_breeze__">Breeze 風格・活潑真誠</option>
+      <option value="__ai_ember__">Ember 風格・自信樂觀</option>
+      <option value="__ai_juniper__">Juniper 風格・開朗積極</option>
+      <option value="__ai_maple__">Maple 風格・愉快坦率</option>
+      <option value="__ai_sol__">Sol 風格・機敏自在</option>
+    </optgroup>
+    <optgroup label="系統預設"><option value="__system__">目前裝置使用的聲音（系統預設）</option></optgroup>
+    <optgroup label="裝置提供的中文聲音"><option value="" disabled>正在偵測裝置聲音…</option></optgroup>
+  </select>
+  <div class="voice-hint" id="voiceHint"></div>
+  <div class="voice-note">
+    <p><strong>AI 自然語音：</strong>六種 20-30 歲年輕聽感的預錄 AI 語音，已錄完整套課程（20 課＋休息課的每階段引導、提醒與試聽），iPhone 與 Android 聽到的是同一個聲音。這些是相近風格的 AI 語音，非 ChatGPT 原聲；較低沉成熟的 Cove、Spruce 未納入。選 AI 語音時音高固定為自然音高，語速仍可微調。</p>
+    <p><strong>為什麼沒有 Siri 聲音2？</strong>Apple 不開放 Siri 聲音（包括你設定的 Siri 聲音2）給網頁使用，所以它不會出現在清單裡；選「系統預設」也只會用到 iOS 開放給網頁的朗讀聲音，不等同 Siri 聲音2。</p>
+    <p><strong>Android／Google 語音：</strong>只會在 Android 裝置開啟本頁時，出現在「裝置提供的中文聲音」中（例如 Google 國語（台灣））；在 iPhone 上無法選用。</p>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button id="preview" class="smallbtn">試聽聲音</button>
+    <button id="rest" class="smallbtn" aria-pressed="false">切換休息課 · 5 分鐘</button>
+  </div>
+  <p id="target" class="muted"></p>
+  <p class="muted">建議先從入門開始。保持螢幕開啟；練習可以坐著、睜眼，不須屏息。3D 空間畫面會呈現原點奇點、左右／上下／前後三軸與本課節點，隨呼吸和階段變化；可拖曳旋轉視角對照想像，眼睛輕輕跟著就好，不必盯緊。</p>
+</section>
+
+<section class="panel" aria-label="修煉播放器">
+  <div class="stage" id="stageBox">
+    <canvas id="stage" aria-label="冥想想像動畫（2D 平面模式）：奇點、呼吸光暈與本課幾何模型"></canvas>
+    <canvas id="stage3d" aria-label="冥想想像動畫（3D 空間模式）：原點奇點、左右上下前後三軸與本課立體節點，可拖曳旋轉視角"></canvas>
+    <div class="breath-cue" id="breathCue">吸氣</div>
+    <div class="subtitle" id="subtitle" aria-live="off"></div>
+    <div class="stage-ui">
+      <div><div id="phase" class="phase-name">準備就緒</div><div id="clock" class="clock">10:00</div></div>
+      <div class="phase-time" id="phaseTime">剩餘總時間</div>
+    </div>
+  </div>
+  <div class="space-bar">
+    <div class="space-hint" id="spaceHint" role="status">3D 空間：原點奇點在正中央，先只知道它的位置。</div>
+    <div class="space-controls">
+      <button id="toggle3d" class="smallbtn" aria-pressed="true">3D 空間</button>
+      <button id="autoRotate" class="smallbtn" aria-pressed="true">自動旋轉：開</button>
+      <button id="resetView" class="smallbtn">重置視角</button>
+      <button id="zoomIn" class="smallbtn zoom" aria-label="拉近視角">＋</button>
+      <button id="zoomOut" class="smallbtn zoom" aria-label="拉遠視角">－</button>
+    </div>
+    <div class="axis-legend">
+      <span class="ax-x">X 軸・左右</span><span class="ax-y">Y 軸・上下</span><span class="ax-z">Z 軸・前後</span>
+      <span>拖曳畫面旋轉視角，雙指或 ＋／－ 縮放</span>
+    </div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="chip-labels" id="chipLabels"></div>
+  <div id="script" class="script">選擇境界後，按下開始修煉。語音會分句朗讀並留出呼吸般的停頓，3D 空間會同步呈現本課要想像的原點、三軸與節點位置。</div>
+  <div id="notice" class="notice" role="status"></div>
+  <div class="wake-note" id="wakeNote"></div>
+  <div class="row">
+    <button id="start" class="primary">開始修煉</button>
+    <button id="pause" disabled>暫停</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button id="repeat" disabled class="smallbtn">重聽指引</button>
+    <button id="stop" disabled class="smallbtn">結束修煉</button>
+    <button id="focusMode" class="smallbtn" aria-pressed="false">專注模式</button>
+  </div>
+  <div class="toggles">
+    <label class="check"><input type="checkbox" id="quiet">靜音模式（只顯示文字）</label>
+    <label class="check"><input type="checkbox" id="breathGuide" checked>呼吸引導（吸 4 秒 · 呼 6 秒）</label>
+    <label class="check"><input type="checkbox" id="ambient">環境底音與階段鈴聲</label>
+    <label class="check"><input type="checkbox" id="dimText">弱化文字（專注畫面）</label>
+    <label class="check"><input type="checkbox" id="reduceAnim">降低動畫強度</label>
+  </div>
+  <details><summary>查看本次完整語音流程</summary><ol id="outline" class="steps"></ol></details>
+</section>
+
+<section id="verifyPanel" class="panel hidden" aria-label="修煉試煉">
+  <h2>修煉試煉</h2>
+  <p id="testInfo" class="muted"></p>
+  <div id="question" class="script"></div>
+  <div id="studyControls" class="row" style="margin-top:10px"><button id="studyDone" class="primary">已記住，開始作答</button></div>
+  <div id="answers" class="answers" style="margin-top:10px"></div>
+  <p id="testStatus" class="muted"></p>
+  <button id="newTest" class="smallbtn">重新出題</button>
+</section>
+
+<section class="panel hide-in-focus" aria-label="修煉日誌">
+  <h2>修煉日誌</h2>
+  <p class="muted" id="logContext">可在練習結束後填寫；測驗結果會在完成時帶入。</p>
+  <p class="muted" id="logStats"></p>
+  <div class="row">
+    <div><label for="focus">專注程度（0–10）</label><input id="focus" type="number" min="0" max="10" value="5" inputmode="numeric"></div>
+    <div><label for="comfort">不適程度（0–10）</label><input id="comfort" type="number" min="0" max="10" value="0" inputmode="numeric"></div>
+  </div>
+  <label for="notes">發現、失敗原因與下次調整</label>
+  <textarea id="notes" rows="3" maxlength="2000" placeholder="例如：前後方向容易混淆，下次只練 Z 軸。"></textarea>
+  <div class="row" style="margin-top:12px">
+    <button id="save" class="primary" disabled>儲存本次紀錄</button>
+    <button id="export" class="smallbtn">匯出 JSON</button>
+  </div>
+  <div id="history" style="margin-top:12px"></div>
+</section>
+
+<section class="panel hide-in-focus" aria-label="使用界線">
+  <h2>使用界線</h2>
+  <p class="muted">奇點、精神能量與維度是想像模型的名稱，不是物理能力。測驗只衡量指定任務的表現，不能證明超自然能力。不要以修煉代替睡眠、強迫屏息或追求失去身體感。若頭暈、心悸、焦慮或現實感降低，請結束練習、睜眼休息；持續不適時尋求專業協助。</p>
+</section>
+<footer class="muted hide-in-focus">本機紀錄 · 無帳號 · AI 預錄年輕語音 · 3D 空間動畫 · 20261213ver</footer>
+<audio id="voiceAudio" preload="none" playsinline></audio>
+</main>
+
+<script src="assets/three.min.js"></script>
 <script>
 'use strict';
 const ranks=['入門級・奇點初生','熟練級・精神築界','專家級・萬象運轉','大師級・精神造物','宗師級・維度重構'];
-// Each lesson: name, target, construction, operation, self check, test type and size.
+// name, target, construction, operation, self-check, test type, size, geometry
 const lessons=[
-['凝點','能在分心後回到原點','在面前想像一個小點，或單純知道中心的位置。不需要看見光。','讓注意力停留片刻。若出現念頭，察覺後再回到中心。可以睜眼練習。','暫時移開注意力，再回到中心。稍後辨認指定物件的配對。','memory',2],
-['延線','辨認左右與上下方向','以原點為中心，建立左右一條線、上下一條線。','想像小球先往左，再往右，最後回到中心。感覺不清楚時用語言標記。','稍後依據文字指令，回答方向與終點。','move',2],
-['成面','建立四個平面節點','建立一個二乘二的方格，標記左上、右上、左下、右下。','依序放入四種物件，嘗試反向回憶。','稍後核對物件與節點的配對。','memory',4],
-['立界','建立三軸與六個方向','保留原點，建立左右、上下、前後三條座標軸。','讓一個物件在三軸上移動，每一步都說出所在位置。','稍後根據三維移動指令計算終點。','move',3],
-['立柱','穩定四個位置','選擇四個固定節點，為每一個節點建立名稱。','在每個位置想像一個熟悉物件，嘗試由位置找物件，再反向查詢。','稍後進行四節點配對測驗。','memory',4],
-['築域','建立單區十二位','想像一區三層，每層四位。從左至右排列。','每次只載入一層，再將三層合併。使用熟悉物件作為線索。','稍後進行十二節點測驗，不需要同時看見全部。','memory',12],
-['雙域','建立兩區二十四位','在前後兩區各建立十二個位置，用不同區名辨認。','交替回憶兩區的物件，先確認區域，再查詢指定位置。','稍後測驗二十四節點配對，錯誤時記錄混淆位置。','memory',24],
-['三域合一','建立完整三十六位','建立後區、中區與前區，每區十二位。用相同的座標規則。','按需回憶某一區、某一層、某一位。不要強迫同時維持全景。','稍後測驗三十六位物件記憶，可依自己能力降低難度。','memory',36],
-['通脈','完成三步空間操作','選擇一個起點，建立可向六個方向移動的規則。','練習向右、向上、向前三個動作，再辨認終點。','稍後依三步陌生指令求終點。','move',3],
-['循環','完成五步資訊路徑','以原點作為路徑起始位置，逐步更新座標。','練習五次方向移動。把中間結果記成簡短座標。','稍後進行五步終點測驗。','move',5],
-['自校','察覺並修正錯誤','建立一條簡短路徑，事先決定每一步的座標。','刻意設計一個錯誤終點，用原先規則重新計算，檢查哪一步不一致。','稍後用陌生路徑檢查自己的終點判斷。','move',5],
-['自運','中斷後重新提取模型','建立十二個節點，選擇幾個物件作為恢復線索。','睜開眼睛感受椅子或地板片刻，再回到模型。能停止也能恢復。','稍後做配對測驗；若要驗證中斷恢復，記憶後先休息一分鐘。','memory',12],
-['塑形','定義一個功能模組','選一個生活問題，建立輸入、處理規則、輸出三個位置。','想出一個可實行的行動，並指出何時應放棄這項方法。','練習後寫下輸入、規則、輸出，以及一次實際驗證方式。','manual',0],
-['造物','設計三種功能模組','建立記憶、分析、校正三個模組，分別寫下用途。','用同一個問題測試三個模組，各自產生一項結果。','練習後記錄三個輸出，並標記哪一項可以客觀核對。','manual',0],
-['共振','交換不同模組的資訊','以一個真實問題為起點，依序建立記憶、分析、校正三站。','從記憶取出事實，分析提出假設，校正尋找反例。','練習後寫下一個事實、一個假設、一個反例與下一步。','manual',0],
-['創法','設計方法並建立對照','選擇一項工作或學習任務，設計自己的思考步驟。','比較原有方法與新方法，預先定義時間、正確率或品質指標。','練習後記錄對照測試設計。改善需要實測，不以想像代替。','manual',0],
-['時序','比較三個時間狀態','建立過去、現在、未來三個時間標籤。','回顧一項已知經驗，辨認目前資源，再提出一個未來可能情境。','練習後區分記憶事實與未來推演，記下一個現實行動。','manual',0],
-['衍界','保留三種合理假設','選擇一個尚未確定答案的問題。','提出三個互不相同的合理假設，並保留資訊不足的可能。','練習後為每個假設寫下一項支持或反駁它的證據。','manual',0],
-['重構','比較兩種模型架構','將同一個問題分別表示為空間節點及一張簡單的流程表。','比較兩種模型的優缺點，找出哪個更容易使用。','練習後畫出兩個架構，選擇一個並說明理由。','manual',0],
-['歸一','能使用也能放下模型','回顧自己使用過的一個模型，注意它只是工具。','思考什麼時候用模型，什麼時候直接觀察與行動更合適。','練習後記錄一個不用模型也能完成的日常行動。','manual',0]
+['凝點','能在分心後回到原點','在面前想像一個小點，或單純知道中心的位置。不需要看見光。','讓注意力停留片刻。若出現念頭，察覺後再回到中心。可以睜眼練習。','暫時移開注意力，再回到中心。稍後辨認指定物件的配對。','memory',2,'point'],
+['延線','辨認左右與上下方向','以原點為中心，建立左右一條線、上下一條線。','想像小球先往左，再往右，最後回到中心。感覺不清楚時用語言標記。','稍後依據文字指令，回答方向與終點。','move',2,'lines'],
+['成面','建立四個平面節點','建立一個二乘二的方格，標記左上、右上、左下、右下。','依序放入四種物件，嘗試反向回憶。','稍後核對物件與節點的配對。','memory',4,'grid4'],
+['立界','建立三軸與六個方向','保留原點，建立左右、上下、前後三條座標軸。','讓一個物件在三軸上移動，每一步都說出所在位置。','稍後根據三維移動指令計算終點。','move',3,'axes'],
+['立柱','穩定四個位置','選擇四個固定節點，為每一個節點建立名稱。','在每個位置想像一個熟悉物件，嘗試由位置找物件，再反向查詢。','稍後進行四節點配對測驗。','memory',4,'grid4'],
+['築域','建立單區十二位','想像一區三層，每層四位。從左至右排列。','每次只載入一層，再將三層合併。使用熟悉物件作為線索。','稍後進行十二節點測驗，不需要同時看見全部。','memory',12,'grid12'],
+['雙域','建立兩區二十四位','在前後兩區各建立十二個位置，用不同區名辨認。','交替回憶兩區的物件，先確認區域，再查詢指定位置。','稍後測驗二十四節點配對，錯誤時記錄混淆位置。','memory',24,'grid24'],
+['三域合一','建立完整三十六位','建立後區、中區與前區，每區十二位。用相同的座標規則。','按需回憶某一區、某一層、某一位。不要強迫同時維持全景。','稍後測驗三十六位物件記憶，可依自己能力降低難度。','memory',36,'grid36'],
+['通脈','完成三步空間操作','選擇一個起點，建立可向六個方向移動的規則。','練習向右、向上、向前三個動作，再辨認終點。','稍後依三步陌生指令求終點。','move',3,'axes'],
+['循環','完成五步資訊路徑','以原點作為路徑起始位置，逐步更新座標。','練習五次方向移動。把中間結果記成簡短座標。','稍後進行五步終點測驗。','move',5,'axes'],
+['自校','察覺並修正錯誤','建立一條簡短路徑，事先決定每一步的座標。','刻意設計一個錯誤終點，用原先規則重新計算，檢查哪一步不一致。','稍後用陌生路徑檢查自己的終點判斷。','move',5,'axes'],
+['自運','中斷後重新提取模型','建立十二個節點，選擇幾個物件作為恢復線索。','睜開眼睛感受椅子或地板片刻，再回到模型。能停止也能恢復。','稍後做配對測驗；若要驗證中斷恢復，記憶後先休息一分鐘。','memory',12,'grid12'],
+['塑形','定義一個功能模組','選一個生活問題，建立輸入、處理規則、輸出三個位置。','想出一個可實行的行動，並指出何時應放棄這項方法。','練習後寫下輸入、規則、輸出，以及一次實際驗證方式。','manual',0,'modules'],
+['造物','設計三種功能模組','建立記憶、分析、校正三個模組，分別寫下用途。','用同一個問題測試三個模組，各自產生一項結果。','練習後記錄三個輸出，並標記哪一項可以客觀核對。','manual',0,'modules'],
+['共振','交換不同模組的資訊','以一個真實問題為起點，依序建立記憶、分析、校正三站。','從記憶取出事實，分析提出假設，校正尋找反例。','練習後寫下一個事實、一個假設、一個反例與下一步。','manual',0,'modules'],
+['創法','設計方法並建立對照','選擇一項工作或學習任務，設計自己的思考步驟。','比較原有方法與新方法，預先定義時間、正確率或品質指標。','練習後記錄對照測試設計。改善需要實測，不以想像代替。','manual',0,'modules'],
+['時序','比較三個時間狀態','建立過去、現在、未來三個時間標籤。','回顧一項已知經驗，辨認目前資源，再提出一個未來可能情境。','練習後區分記憶事實與未來推演，記下一個現實行動。','manual',0,'timeline'],
+['衍界','保留三種合理假設','選擇一個尚未確定答案的問題。','提出三個互不相同的合理假設，並保留資訊不足的可能。','練習後為每個假設寫下一項支持或反駁它的證據。','manual',0,'branch'],
+['重構','比較兩種模型架構','將同一個問題分別表示為空間節點及一張簡單的流程表。','比較兩種模型的優缺點，找出哪個更容易使用。','練習後畫出兩個架構，選擇一個並說明理由。','manual',0,'modules'],
+['歸一','能使用也能放下模型','回顧自己使用過的一個模型，注意它只是工具。','思考什麼時候用模型，什麼時候直接觀察與行動更合適。','練習後記錄一個不用模型也能完成的日常行動。','manual',0,'point']
 ];
-const restLesson=['澄心休息','舒適地休息，不替代睡眠','感受身體與椅子或床的接觸，讓肩膀和下顎放鬆。','自然呼吸。不追求任何特殊狀態。需要時可以睜眼或調整姿勢。','感覺身體所在的位置，允許自己只是休息。','manual',0];
-const $=id=>document.getElementById(id), synth=window.speechSynthesis; let voices=[],state='idle',isRest=false,run=null,elapsed=0,lastTick=0,phaseIndex=-1,timer=0,wake=null,utterance=null,speechToken=0,test=null,testResult=null,canLog=false,storageOK=true;
-const phaseNames=['澄淨心思','構建模型','操作與維持','自我驗證準備','回歸現實']; const weights=[.16,.24,.32,.16,.12];
+const restLesson=['澄心休息','舒適地休息，不替代睡眠','感受身體與椅子或床的接觸，讓肩膀和下顎放鬆。','自然呼吸。不追求任何特殊狀態。需要時可以睜眼或調整姿勢。','感覺身體所在的位置，允許自己只是休息。','manual',0,'point'];
+const $=id=>document.getElementById(id), synth=window.speechSynthesis;
+const phaseNames=['澄淨心思','構建模型','操作與維持','自我驗證準備','回歸現實'];
+const weights=[.16,.24,.32,.16,.12];
 const items=['蘋果','鑰匙','書本','水晶','大樹','蠟燭','足球','石頭','月亮','鈴鐺','指南針','向日葵','貓咪','汽車','香蕉','吉他','雨傘','蝴蝶','房屋','海洋','太陽','禮物','葡萄','烏龜','鉛筆','山峰','金魚','皇冠','西瓜','氣球','磁鐵','手錶','蘑菇','飛機','貓頭鷹','彩虹'];
-const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const format=sec=>{sec=Math.max(0,Math.ceil(sec));return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')};
+
+let voices=[],state='idle',isRest=false,run=null,elapsed=0,lastTick=0,phaseIndex=-1,timer=0,wake=null;
+let speechToken=0,speechTimers=[],speakingNow=false,keepAlive=0,lastVoiceAt=0,reminderIdx=0;
+let test=null,testResult=null,canLog=false,storageOK=true,userPickedVoice=false,voiceFallbackActive=false;
+const SYSTEM_VOICE='__system__'; // 選此項時不指定具名 voice，只給 lang，讓裝置用目前的系統中文聲音
+// AI 預錄年輕語音（20-30 歲聽感）：純文字封裝格式——每種聲音一個語音包
+// assets/voice-<key>.js，內含該聲音 83 段原始 mp3 位元組的 base64 對照表
+// （段落 key -> base64）。只在使用者選定該 AI 聲音時才載入該包，播放時解碼為
+// Blob/objectURL；切換聲音會釋放舊 objectURL 與舊語音包資料，不一次載入六包。
+const AI_VOICES=[
+  ['arbor','Arbor 風格・隨和百搭'],['breeze','Breeze 風格・活潑真誠'],
+  ['ember','Ember 風格・自信樂觀'],['juniper','Juniper 風格・開朗積極'],
+  ['maple','Maple 風格・愉快坦率'],['sol','Sol 風格・機敏自在']];
+const aiValue=key=>'__ai_'+key+'__';
+function aiVoiceKey(){const v=$('voice').value;const m=/^__ai_([a-z]+)__$/.exec(v||'');return m?m[1]:null}
+function isAIVoice(){return !!aiVoiceKey()}
+function aiVoiceLabel(){const k=aiVoiceKey();const f=AI_VOICES.find(v=>v[0]===k);return f?f[1]:''}
+let voicePackKey=null,voicePackPromise=null,voicePackPromiseKey=null,currentObjectURL=null;
+function voicePackData(key){const packs=window.__SINGULARITY_VOICE_PACKS__;return (packs&&packs[key])||null}
+function releaseVoicePack(exceptKey){
+  const packs=window.__SINGULARITY_VOICE_PACKS__;
+  if(packs)Object.keys(packs).forEach(k=>{if(k!==exceptKey)delete packs[k]});
+  if(voicePackKey&&voicePackKey!==exceptKey)voicePackKey=null;
+}
+function releaseObjectURL(){
+  if(currentObjectURL){try{URL.revokeObjectURL(currentObjectURL)}catch(e){}currentObjectURL=null}
+}
+// 載入單一聲音的語音包（assets/voice-<key>.js）；同時間只保留目前選定的一包。
+function loadVoicePack(key){
+  if(!key||!AI_VOICES.some(v=>v[0]===key))return Promise.reject(new Error('unknown voice'));
+  const existing=voicePackData(key);
+  if(existing){voicePackKey=key;releaseVoicePack(key);return Promise.resolve(existing)}
+  if(voicePackPromise&&voicePackPromiseKey===key)return voicePackPromise;
+  releaseVoicePack(key);
+  voicePackPromiseKey=key;
+  const promise=new Promise((resolve,reject)=>{
+    const s=document.createElement('script');
+    s.src='assets/voice-'+key+'.js';s.async=true;
+    s.onload=()=>{
+      const data=voicePackData(key);s.remove();
+      if(!data){reject(new Error('voice pack empty'));return}
+      if(aiVoiceKey()===key){voicePackKey=key;releaseVoicePack(key)}
+      else if(voicePackData(aiVoiceKey()))releaseVoicePack(aiVoiceKey());
+      resolve(data);
+    };
+    s.onerror=()=>{s.remove();reject(new Error('voice pack load failed'))};
+    document.head.appendChild(s);
+  });
+  voicePackPromise=promise.then(
+    data=>{if(voicePackPromiseKey===key){voicePackPromise=null;voicePackPromiseKey=null}return data},
+    err=>{if(voicePackPromiseKey===key){voicePackPromise=null;voicePackPromiseKey=null}throw err});
+  return voicePackPromise;
+}
+// base64 -> Blob/objectURL（原始 mp3 位元組，type audio/mpeg）
+function clipObjectURL(b64){
+  const bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+}
+// 每階段對應的預錄音檔；澄淨心思／回歸現實為全課程共用句，只錄一份重用
+function clipForPhase(phase){
+  if(phase===0)return 'phase0';
+  if(phase===4)return 'phase4';
+  if(!run||run.isRest)return 'rest-p'+phase;
+  return 'lesson-'+String(run.lessonIndex).padStart(2,'0')+'-p'+phase;
+}
+let audioSyncTimer=0,currentClip=null,currentClipText='',currentChunks=[],pausedClip=null;
+
 function selected(){return isRest?restLesson:lessons[+$('rank').value*4 + +$('lesson').value]}
-function phases(l){return ['找一個舒適姿勢。感受身體與地面的接觸，自然呼吸。分心時，只要輕輕回到當下。',l[2],l[3],l[4],'慢慢將注意力帶回身體。動動手指腳趾，睜開眼睛。確認周圍環境，準備結束。']}
-function populateLessons(){let r=+$('rank').value;$('lesson').replaceChildren(...lessons.slice(r*4,r*4+4).map((l,i)=>new Option(['初期','中期','後期','圓滿'][i]+'・'+l[0],i)));}
-function format(sec){sec=Math.max(0,Math.ceil(sec));return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
-function refreshPlan(){let l=selected();$('target').textContent='本次目標：'+l[1];$('clock').textContent=format((isRest?5:+$('duration').value)*60);$('phase').textContent='準備就緒';$('phaseTime').textContent='剩餘總時間';$('script').textContent='按下開始修煉，聆聽分段引導。';$('outline').replaceChildren(...phases(l).map((x,i)=>{let li=document.createElement('li');li.textContent=phaseNames[i]+'：'+x;return li}));drawChips(-1);$('progress').setAttribute('stroke-dashoffset',276.46)}
-function drawChips(i){$('chips').replaceChildren(...phaseNames.map((_,j)=>{let e=document.createElement('span');e.className=j<i?'done':j===i?'active':'';return e}))}
-function loadVoices(){if(!synth)return;let old=$('voice').value;voices=synth.getVoices().filter(v=>/^(zh|cmn)/i.test(v.lang));$('voice').replaceChildren(new Option('系統中文（zh-TW）',''),...voices.map(v=>new Option(v.name+' · '+v.lang,v.voiceURI)));if(voices.some(v=>v.voiceURI===old))$('voice').value=old;}
-function cancelSpeech(){speechToken++;if(synth)synth.cancel();utterance=null}
-function speak(txt){cancelSpeech();if($('quiet').checked)return;if(!synth||!window.SpeechSynthesisUtterance){$('notice').textContent='此瀏覽器不支援語音，請使用文字指引。';return}let token=speechToken;let u=new SpeechSynthesisUtterance(txt);u.lang='zh-TW';u.rate=+$('rate').value;let voice=voices.find(v=>v.voiceURI===$('voice').value)||voices.find(v=>/^zh[-_]TW$/i.test(v.lang));if(voice)u.voice=voice;u.onerror=e=>{if(token===speechToken && !['canceled','interrupted'].includes(e.error))$('notice').textContent='朗讀未成功，可按重聽指引或改用文字。'};u.onend=()=>{if(token===speechToken)utterance=null};utterance=u;try{synth.speak(u)}catch(e){$('notice').textContent='朗讀未成功，請改用文字指引。'}}
-async function acquireWake(){if(!navigator.wakeLock||document.hidden||state!=='running')return;try{let lock=await navigator.wakeLock.request('screen');if(state!=='running')await lock.release();else wake=lock}catch(e){/* optional */}}
+function phases(l){return[
+ '找一個舒適的姿勢。感受身體與地面的接觸，自然呼吸。分心時，只要輕輕回到當下。',
+ l[2],l[3],l[4],
+ '慢慢將注意力帶回身體。動動手指和腳趾，睜開眼睛。確認周圍環境，準備結束。']}
+function populateLessons(){const r=+$('rank').value;$('lesson').replaceChildren(...lessons.slice(r*4,r*4+4).map((l,i)=>new Option(['初期','中期','後期','圓滿'][i]+'・'+l[0],i)))}
+
+/* ================= 語音：選聲、分句、呼吸停頓、語調 ================= */
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isAndroid=/Android/i.test(navigator.userAgent);
+function systemVoiceLabel(){
+  if(isIOS)return 'iPhone 目前使用的聲音（系統預設）';
+  if(isAndroid)return 'Android 目前使用的聲音（系統預設）';
+  return '目前裝置使用的聲音（系統預設）';
+}
+function langLabel(lang){
+  const l=(lang||'').toLowerCase().replace('_','-');
+  const map={'zh-tw':'中文・台灣','zh-hk':'中文・香港','zh-mo':'中文・澳門',
+    'zh-cn':'中文・中國大陸','zh-sg':'中文・新加坡','zh-hant':'繁體中文',
+    'zh-hans':'簡體中文','zh':'中文','cmn-tw':'國語・台灣','cmn-hans-cn':'普通話・中國大陸',
+    'cmn-cn':'普通話・中國大陸','yue-hk':'粵語・香港'};
+  return map[l]||'中文';
+}
+function voiceOptionLabel(v){
+  let label=v.name+' · '+(v.lang||'')+'（'+langLabel(v.lang)+'）';
+  if(/google/i.test(v.name||''))label+=' · Android／Google 語音';
+  if(v.default)label+=' · 裝置預設';
+  return label;
+}
+function voiceScore(v){
+  let s=0;const name=(v.name||'').toLowerCase(),lang=(v.lang||'').toLowerCase().replace('_','-');
+  if(lang==='zh-tw'||lang==='cmn-tw')s+=60; else if(lang.startsWith('zh-hant'))s+=45;
+  else if(lang==='zh-hk'||lang==='yue-hk')s+=25;
+  else if(lang==='zh-cn'||lang.startsWith('cmn'))s+=14;
+  else if(lang.startsWith('zh'))s+=20;
+  if(/mei-jia|美佳/.test(name))s+=45;
+  if(/premium|enhanced|neural|natural|高品質|增強/.test(name))s+=38;
+  if(/hsiaochen|hsiaoyu|曉臻|曉雨/.test(name))s+=34;
+  if(/google/.test(name))s+=24;
+  if(/microsoft/.test(name))s+=16;
+  if(/yating|雅婷|hanhan|涵涵|zhiwei|志偉/.test(name))s+=18;
+  if(/compact|低品質/.test(name))s-=30;
+  if(v.default)s+=4;
+  return s;
+}
+function loadVoices(){
+  if(!synth){updateVoiceHint();return}
+  const old=$('voice').value;
+  const seen=new Set();
+  // 完整列出裝置提供的所有中文聲音（含 zh-TW、zh-HK、zh-CN 等），
+  // 不過濾 Android Chrome 的 Google 語音；僅去除名稱＋語言完全重複者。
+  // Siri 聲音（含 Siri 聲音2）Apple 不開放給網頁，本就不會出現在 getVoices() 中。
+  voices=synth.getVoices()
+    .filter(v=>/^(zh|cmn|yue)([-_]|$)/i.test(v.lang||''))
+    .filter(v=>{const k=((v.name||'')+'|'+(v.lang||'')).toLowerCase();if(seen.has(k))return false;seen.add(k);return true})
+    .sort((a,b)=>voiceScore(b)-voiceScore(a));
+  const aiGroup=document.createElement('optgroup');aiGroup.label='AI 自然語音（20-30 歲年輕音色）';
+  aiGroup.append(...AI_VOICES.map(([k,label])=>new Option(label,aiValue(k))));
+  const systemGroup=document.createElement('optgroup');systemGroup.label='系統預設';
+  systemGroup.append(new Option(systemVoiceLabel(),SYSTEM_VOICE));
+  const deviceGroup=document.createElement('optgroup');deviceGroup.label='裝置提供的中文聲音';
+  if(voices.length)deviceGroup.append(...voices.map(v=>new Option(voiceOptionLabel(v),v.voiceURI)));
+  else{const o=new Option('尚未偵測到裝置中文聲音，稍後會自動更新','');o.disabled=true;deviceGroup.append(o)}
+  $('voice').replaceChildren(aiGroup,systemGroup,deviceGroup);
+  // 保留目前選擇（預設為 Arbor 年輕語音）；清單重建不洗掉使用者的選擇
+  if([...$('voice').options].some(o=>o.value===old))$('voice').value=old;
+  else $('voice').value=aiValue('arbor');
+  updateVoiceHint();
+}
+function isSystemVoice(){return $('voice').value===SYSTEM_VOICE}
+function fallbackVoice(){
+  return voices.find(v=>/^(zh|cmn)[-_]TW$/i.test(v.lang)) || voices[0] || null;
+}
+// 回傳要強制指定的具名聲音；系統預設模式回傳 null（只設定 lang，交給裝置決定），
+// 除非系統預設已確認無聲、啟用了備援聲音。
+function effectiveVoice(){
+  if(isSystemVoice())return voiceFallbackActive?fallbackVoice():null;
+  return voices.find(v=>v.voiceURI===$('voice').value) || null;
+}
+function updateVoiceHint(){
+  // AI 預錄語音音高固定為自然音高（preservesPitch），音高選項只對裝置語音有效
+  $('pitch').disabled=isAIVoice()||state==='running'||state==='paused';
+  if(isAIVoice()){
+    $('voiceHint').textContent='已選用 AI 自然語音「'+aiVoiceLabel()+'」（20-30 歲年輕音色，預錄完整課程）。按「試聽聲音」確認；語速可微調並保留自然音高。';
+    return;
+  }
+  const count=voices.length?'目前偵測到 '+voices.length+' 個裝置中文聲音，可在「裝置提供的中文聲音」中手動選用。':'尚未偵測到裝置中文聲音，聲音載入後清單會自動更新。';
+  if(isSystemVoice()){
+    if(voiceFallbackActive){
+      const fb=fallbackVoice();
+      $('voiceHint').textContent='系統預設聲音未出聲，已自動改用裝置上最佳的中文聲音'
+        +(fb?'「'+fb.name+'」':'')+'。檢查裝置朗讀聲音設定後，可重新選系統預設再按試聽。';
+    }else{
+      $('voiceHint').textContent='已選用'+systemVoiceLabel()+'：由裝置依目前的中文朗讀設定播放，本頁不強制指定具名聲音。'+count+'按「試聽聲音」確認。';
+    }
+    return;
+  }
+  const v=effectiveVoice();
+  $('voiceHint').textContent=v
+    ?'目前手動選用：'+voiceOptionLabel(v)+'。想改回裝置目前設定，選回「系統預設」即可。'
+    :'尚未偵測到可手動選用的中文聲音，將使用系統預設；若無聲可改用靜音模式。';
+}
+// 把目前選擇套用到 utterance：系統預設不指定 voice（交給裝置決定），
+// 手動選了具名聲音（或備援啟動）才指定，並使用該聲音的語言。
+function applyVoice(u){
+  const voice=effectiveVoice();
+  u.lang=voice&&voice.lang?voice.lang:'zh-TW';
+  if(voice)u.voice=voice;
+}
+// 依標點切成可朗讀的短句；逗號也切開，讓語音有呼吸感
+function splitChunks(text){
+  const parts=text.match(/[^，。！？；：、…]+[，。！？；：、…]*/g)||[text];
+  const chunks=[];let buf='';
+  for(const p of parts){
+    buf+=p;
+    const end=p.slice(-1);
+    if('。！？'.includes(end)||buf.length>=16){chunks.push(buf.trim());buf=''}
+    else if('，、；：'.includes(end)&&buf.length>=9){chunks.push(buf.trim());buf=''}
+  }
+  if(buf.trim())chunks.push(buf.trim());
+  return chunks.filter(Boolean);
+}
+function pauseAfter(chunk,rate){
+  const end=chunk.slice(-1);
+  let ms=650;
+  if(end==='、')ms=600; else if(end==='，')ms=780;
+  else if(end==='；'||end==='：')ms=950;
+  else if(end==='。')ms=1300; else if(end==='！'||end==='？')ms=1150;
+  else if(end==='…')ms=1400;
+  return ms/Math.max(.6,rate);
+}
+function renderScript(text){
+  const chunks=splitChunks(text);
+  $('script').replaceChildren(...chunks.map((c,i)=>{
+    const s=document.createElement('span');s.className='sent';s.dataset.i=i;s.textContent=c;return s;
+  }));
+  return chunks;
+}
+function markChunk(i){
+  const els=document.querySelectorAll('#script .sent');
+  els.forEach((el,j)=>{
+    el.classList.toggle('speaking',j===i);
+    el.classList.toggle('spoken',j<i);
+  });
+  const sub=$('subtitle');
+  if(i>=0&&els[i]&&(state==='running'||state==='paused')){
+    sub.textContent=els[i].textContent;sub.classList.add('on');
+  }else sub.classList.remove('on');
+  duckAmbient(i>=0);
+}
+function cancelSpeech(){
+  speechToken++;speakingNow=false;
+  speechTimers.forEach(clearTimeout);speechTimers=[];
+  clearInterval(keepAlive);clearInterval(audioSyncTimer);
+  const audio=$('voiceAudio');
+  if(audio&&!audio.paused)audio.pause();
+  releaseObjectURL(); // 切換／取消時釋放上一段的 objectURL
+  currentClip=null;currentClipText='';
+  if(synth)synth.cancel();
+  markChunk(-1);
+}
+function later(fn,ms,token){const t=setTimeout(()=>{if(token===speechToken)fn()},ms);speechTimers.push(t)}
+function speakTTS(text){
+  cancelSpeech();
+  const chunks=renderScript(text);
+  const rate=+$('rate').value, basePitch=+$('pitch').value;
+  const token=speechToken;
+  if($('quiet').checked){ // 靜音模式：依句長逐句亮起，模擬朗讀節奏
+    let delay=350;
+    chunks.forEach((c,i)=>{
+      later(()=>{markChunk(i);speakingNow=true},delay,token);
+      delay+=Math.max(1400,c.length*300/rate)+pauseAfter(c,rate);
+    });
+    later(()=>{markChunk(-1);speakingNow=false;lastVoiceAt=performance.now()},delay,token);
+    return;
+  }
+  if(!synth||!window.SpeechSynthesisUtterance){$('notice').textContent='此瀏覽器不支援語音，請使用文字指引。';return}
+  keepAlive=setInterval(()=>{if(synth.speaking&&!synth.paused)synth.resume()},5000); // Chrome 長句防中斷
+  const speakChunk=idx=>{
+    if(token!==speechToken)return;
+    if(idx>=chunks.length){speakingNow=false;lastVoiceAt=performance.now();markChunk(-1);clearInterval(keepAlive);return}
+    const chunk=chunks[idx];
+    const u=new SpeechSynthesisUtterance(chunk.replace(/[、，；：]$/,''));
+    // 系統預設模式不指定 u.voice，讓裝置以目前設定的中文聲音播放；
+    // 只有手動選了具名聲音、或系統預設已確認無聲啟用備援時，才指定聲音。
+    applyVoice(u);
+    // 語調微調：問句上揚、感嘆微揚、收尾句略沉、短句放慢
+    let pitch=basePitch, r=rate;
+    if(chunk.endsWith('？'))pitch+=.07;
+    else if(chunk.endsWith('！'))pitch+=.04;
+    else if(idx===chunks.length-1)pitch-=.03;
+    if(chunk.length<=6)r*=.92;
+    u.pitch=Math.min(1.4,Math.max(.6,pitch));
+    u.rate=Math.min(1.3,Math.max(.5,r));
+    u.volume=1;
+    let started=false, settled=false;
+    const sentAt=Date.now();
+    const advance=()=>{if(settled||token!==speechToken)return;settled=true;
+      later(()=>speakChunk(idx+1),pauseAfter(chunk,rate),token)};
+    // 系統預設無聲（錯誤、瞬間結束、或遲遲未開始且引擎閒置）時，
+    // 改用清單中最佳 zh-TW 聲音重唸本句，並在畫面提示。
+    const tryFallback=()=>{
+      if(settled||token!==speechToken||!isSystemVoice()||voiceFallbackActive)return false;
+      const fb=fallbackVoice();
+      if(!fb)return false;
+      settled=true;voiceFallbackActive=true;updateVoiceHint();
+      $('notice').textContent='系統預設聲音未出聲，已自動改用「'+fb.name+'」朗讀。';
+      try{synth.cancel()}catch(e){}
+      later(()=>speakChunk(idx),150,token);
+      return true;
+    };
+    u.onstart=()=>{started=true;if(token===speechToken){speakingNow=true;markChunk(idx)}};
+    u.onend=()=>{
+      if(!started&&Date.now()-sentAt<400&&tryFallback())return;
+      advance();
+    };
+    u.onerror=e=>{
+      if(['canceled','interrupted'].includes(e.error)){advance();return}
+      if(tryFallback())return;
+      if(token===speechToken)
+        $('notice').textContent=isSystemVoice()
+          ?'系統預設聲音朗讀未成功，請檢查裝置的中文朗讀聲音設定（iPhone 在「朗讀內容 → 聲音」），或從清單手動選一個聲音再試聽。'
+          :'朗讀未成功，可按重聽指引或改用文字。';
+      advance();
+    };
+    // 無聲偵測：逾時仍未開始、且引擎不在說話/排隊，視為系統預設無聲
+    const checkSilent=()=>{
+      if(settled||started||token!==speechToken)return;
+      if(synth.speaking||synth.pending){later(checkSilent,2500,token);return}
+      if(!tryFallback()){
+        if(isSystemVoice()&&!voiceFallbackActive)
+          $('notice').textContent='系統預設聲音未出聲，且未偵測到可備援的中文聲音。請檢查裝置的中文朗讀聲音設定，或改用靜音模式。';
+        advance();
+      }
+    };
+    later(checkSilent,2800,token);
+    // 保險：某些裝置 onend 不觸發時，依句長估算推進
+    later(advance,Math.max(3500,chunk.length*650/rate),token);
+    try{synth.speak(u)}catch(e){
+      if(!tryFallback())$('notice').textContent='朗讀未成功，請改用文字指引。';
+    }
+  };
+  later(()=>speakChunk(0),260,token); // 開口前的自然停頓
+}
+
+/* ---- AI 預錄語音播放：字幕與音檔文字一致，依播放進度逐句亮起 ---- */
+function audioRate(){
+  // 音檔以舒緩語速錄製；語速選項以 playbackRate 微調，preservesPitch 保留自然音高
+  return Math.min(1.25,Math.max(.75,+$('rate').value/.86));
+}
+function syncAudioChunks(audio){
+  if(!audio.duration||!isFinite(audio.duration)||!currentChunks.length)return;
+  const total=currentChunks.reduce((s,c)=>s+c.length,0);
+  let acc=0,idx=currentChunks.length-1;
+  const pos=audio.currentTime/audio.duration*total;
+  for(let i=0;i<currentChunks.length;i++){acc+=currentChunks[i].length;if(pos<acc){idx=i;break}}
+  markChunk(idx);
+}
+function playClip(text,clip,opts){
+  opts=opts||{};
+  cancelSpeech();
+  const token=speechToken;
+  const voiceKey=aiVoiceKey();
+  const audio=$('voiceAudio');
+  currentClip=clip;currentClipText=text;
+  currentChunks=opts.subtitleOnly?splitChunks(text):renderScript(text);
+  if(opts.subtitleOnly){
+    const sub=$('subtitle');sub.textContent=text;sub.classList.add('on');
+  }
+  audio.volume=opts.volume||1;
+  audio.playbackRate=audioRate();
+  audio.preservesPitch=true;
+  if('webkitPreservesPitch' in audio)audio.webkitPreservesPitch=true;
+  let settled=false;
+  const cleanup=()=>{clearInterval(audioSyncTimer);speakingNow=false;duckAmbient(false);releaseObjectURL()};
+  const fallback=()=>{
+    if(settled||token!==speechToken)return;settled=true;cleanup();
+    try{audio.pause()}catch(e){}
+    $('notice').textContent='AI 語音檔載入失敗，已自動改用裝置語音朗讀。';
+    if(opts.subtitleOnly){
+      if(synth&&window.SpeechSynthesisUtterance){
+        const u=new SpeechSynthesisUtterance(text);
+        u.lang='zh-TW';u.rate=Math.min(.9,+$('rate').value);u.volume=.8;
+        try{synth.speak(u)}catch(e){}
+      }
+      setTimeout(()=>$('subtitle').classList.remove('on'),5200);
+    }else speakTTS(text);
+  };
+  audio.onended=()=>{
+    if(token!==speechToken||settled)return;settled=true;cleanup();
+    lastVoiceAt=performance.now();currentClip=null;
+    if(opts.subtitleOnly)$('subtitle').classList.remove('on');else markChunk(-1);
+  };
+  audio.onerror=fallback;
+  speakingNow=true;duckAmbient(true);
+  clearInterval(audioSyncTimer);
+  if(!opts.subtitleOnly)audioSyncTimer=setInterval(()=>{if(token===speechToken)syncAudioChunks(audio)},180);
+  const startPlay=()=>{
+    if(token!==speechToken)return;
+    const p=audio.play();
+    if(p&&p.catch)p.catch(err=>{
+      if(err&&err.name==='AbortError')return; // 暫停／切換造成的正常中斷
+      fallback();
+    });
+  };
+  // 載入目前選定聲音的語音包（已載入則直接取用），解碼本段為 objectURL 播放；
+  // 語音包載入失敗、缺段或解碼失敗時，走與以往相同的裝置語音 fallback。
+  loadVoicePack(voiceKey).then(pack=>{
+    if(token!==speechToken||settled)return;
+    const b64=pack[clip];
+    if(!b64)throw new Error('clip missing: '+clip);
+    releaseObjectURL();
+    currentObjectURL=clipObjectURL(b64);
+    audio.src=currentObjectURL;
+    if(opts.startAt&&opts.startAt>.3){
+      // 從暫停處接續：先定位再播放，避免從頭閃播
+      const seekAndPlay=()=>{try{audio.currentTime=Math.max(0,opts.startAt-.15)}catch(e){}startPlay()};
+      if(audio.readyState>=1)seekAndPlay();
+      else audio.addEventListener('loadedmetadata',seekAndPlay,{once:true});
+    }else startPlay();
+    // 保險：音源已設定後逾時仍未開始播放，視為失敗走備援
+    later(()=>{if(!settled&&audio.paused&&audio.currentTime===0&&state!=='paused')fallback()},6000,token);
+  }).catch(()=>{if(token===speechToken)fallback()});
+}
+function speak(text,clip){
+  if(!$('quiet').checked&&isAIVoice()&&clip){playClip(text,clip);return}
+  speakTTS(text);
+}
+function preloadClip(clip){
+  // 語音包一包含全部 83 段：預載即確保目前選定聲音的語音包已載入，
+  // 實際播放該段時才解碼為 objectURL，不預先解碼、也不載入其他聲音。
+  if(!isAIVoice()||!clip)return;
+  loadVoicePack(aiVoiceKey()).catch(()=>{});
+}
+
+/* ================= 環境底音與鈴聲（WebAudio 合成，無外部檔案） ================= */
+let audioCtx=null,ambientNodes=null;
+function ensureAudio(){
+  if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;audioCtx=new AC()}
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  return audioCtx;
+}
+function startAmbient(){
+  if(!$('ambient').checked||ambientNodes)return;
+  const ctx=ensureAudio();if(!ctx)return;
+  const gain=ctx.createGain();gain.gain.value=0;
+  gain.gain.linearRampToValueAtTime(.035,ctx.currentTime+2.5);
+  const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=520;
+  const oscs=[130.81,196.0,261.63].map((f,i)=>{
+    const o=ctx.createOscillator();o.type=i?'sine':'triangle';o.frequency.value=f;
+    o.detune.value=i===1?4:-3;const g=ctx.createGain();g.gain.value=i===2?.35:.6;
+    o.connect(g);g.connect(filter);o.start();return o;
+  });
+  const lfo=ctx.createOscillator();lfo.frequency.value=.07;
+  const lfoGain=ctx.createGain();lfoGain.gain.value=.012;
+  lfo.connect(lfoGain);lfoGain.connect(gain.gain);lfo.start();
+  filter.connect(gain);gain.connect(ctx.destination);
+  ambientNodes={gain,oscs,lfo};
+}
+function stopAmbient(){
+  if(!ambientNodes||!audioCtx)return;
+  const {gain,oscs,lfo}=ambientNodes;ambientNodes=null;
+  gain.gain.cancelScheduledValues(audioCtx.currentTime);
+  gain.gain.linearRampToValueAtTime(0,audioCtx.currentTime+1.2);
+  setTimeout(()=>{oscs.forEach(o=>{try{o.stop()}catch(e){}});try{lfo.stop()}catch(e){}},1400);
+}
+function duckAmbient(speaking){
+  if(!ambientNodes||!audioCtx)return;
+  const target=speaking?.011:.035;
+  ambientNodes.gain.gain.cancelScheduledValues(audioCtx.currentTime);
+  ambientNodes.gain.gain.linearRampToValueAtTime(target,audioCtx.currentTime+.6);
+}
+function chime(freq){
+  if(!$('ambient').checked)return;
+  const ctx=ensureAudio();if(!ctx)return;
+  [freq,freq*2.76].forEach((f,i)=>{
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type='sine';o.frequency.value=f;
+    g.gain.setValueAtTime(i?.012:.05,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+2.8);
+    o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+3);
+  });
+}
+
+/* ================= 冥想想像動畫（Canvas） ================= */
+const canvas=$('stage'),ctx2d=canvas.getContext('2d');
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,DPR=1,animStart=performance.now(),breathStart=performance.now(),trail=[];
+let mode3d=false; // 3D 空間模式是否啟用（Three.js 載入失敗時自動退回 2D）
+const particles=Array.from({length:reducedMotion?36:110},()=>newParticle(true));
+function newParticle(anywhere){
+  return{angle:Math.random()*Math.PI*2,
+    radius:anywhere?(.15+Math.random()*.85):(.92+Math.random()*.25),
+    speed:.02+Math.random()*.05,spin:(.05+Math.random()*.16)*(Math.random()<.85?1:-1),
+    size:.7+Math.random()*1.9,hue:Math.random()};
+}
+function resizeCanvas(){
+  const rect=canvas.getBoundingClientRect();
+  DPR=Math.min(2,window.devicePixelRatio||1);
+  W=Math.max(280,rect.width);H=W; // aspect-ratio 1/1
+  canvas.width=W*DPR;canvas.height=H*DPR;
+  ctx2d.setTransform(DPR,0,0,DPR,0,0);
+}
+window.addEventListener('resize',resizeCanvas);
+// 呼吸：吸 4 秒、呼 6 秒（不屏息）
+function breathState(now){
+  const t=((now-breathStart)/1000)%10;
+  if(t<4){const p=t/4;return{phase:'吸氣',level:.5-.5*Math.cos(p*Math.PI),p}}
+  const p=(t-4)/6;return{phase:'呼氣',level:.5+.5*Math.cos(p*Math.PI),p};
+}
+function geometryNodes(type,cx,cy,R){
+  const pts=[];
+  const grid=(cols,rows,ox,oy,w,h)=>{for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)
+    pts.push([cx+ox+(cols===1?0:(c/(cols-1)-.5)*w),cy+oy+(rows===1?0:(r/(rows-1)-.5)*h)])};
+  switch(type){
+    case 'grid4':grid(2,2,0,0,R*1.05,R*1.05);break;
+    case 'grid12':grid(4,3,0,0,R*1.5,R*1.05);break;
+    case 'grid24':grid(4,3,-R*.52,-R*.18,R*.82,R*.62);grid(4,3,R*.52,R*.22,R*.82,R*.62);break;
+    case 'grid36':grid(4,3,-R*.68,-R*.3,R*.6,R*.46);grid(4,3,0,0,R*.6,R*.46);grid(4,3,R*.68,R*.3,R*.6,R*.46);break;
+    case 'modules':for(let i=0;i<3;i++){const a=-Math.PI/2+i*Math.PI*2/3;pts.push([cx+Math.cos(a)*R*.72,cy+Math.sin(a)*R*.72])}break;
+    case 'timeline':grid(3,1,0,0,R*1.5,0);break;
+    case 'branch':pts.push([cx-R*.75,cy],[cx,cy-R*.62],[cx+R*.1,cy],[cx+R*.75,cy+R*.55]);break;
+    case 'lines':pts.push([cx-R*.85,cy],[cx+R*.85,cy],[cx,cy-R*.85],[cx,cy+R*.85]);break;
+    case 'axes':pts.push([cx+R*.9,cy],[cx-R*.9,cy],[cx,cy-R*.9],[cx,cy+R*.9],[cx+R*.62,cy+R*.62],[cx-R*.62,cy-R*.62]);break;
+    default:break; // point
+  }
+  return pts;
+}
+function drawStage(now){
+  requestAnimationFrame(drawStage);
+  if(!W)resizeCanvas();
+  const t=(now-animStart)/1000;
+  const cx=W/2,cy=H*.46,R=Math.min(W,H)*.34;
+  const running=state==='running',paused=state==='paused';
+  const phase=running||paused?phaseIndex:(state==='finished'?5:-1);
+  const breath=breathState(now);
+  const breathOn=$('breathGuide').checked&&(running||state==='idle');
+  const bLevel=breathOn?breath.level:.5+.18*Math.sin(t*.5);
+  // 呼吸提示文字
+  const cue=$('breathCue');
+  const showCue=breathOn&&running&&(phase===0||phase===4||isRest);
+  cue.classList.toggle('on',!!showCue);
+  if(showCue&&cue.textContent!==breath.phase)cue.textContent=breath.phase;
+  if(mode3d)return; // 3D 模式由 WebGL 場景繪製，2D 畫布只保留版面高度與呼吸提示
+
+  ctx2d.clearRect(0,0,W,H);
+  // 星塵背景
+  ctx2d.save();
+  for(let i=0;i<46;i++){
+    const sx=(Math.sin(i*127.1)*.5+.5)*W,sy=(Math.sin(i*311.7)*.5+.5)*H;
+    ctx2d.globalAlpha=.12+.14*(.5+.5*Math.sin(t*.7+i));
+    ctx2d.fillStyle='#cfe4f5';ctx2d.beginPath();
+    ctx2d.arc(sx,sy,i%5===0?1.4:.8,0,Math.PI*2);ctx2d.fill();
+  }
+  ctx2d.restore();
+
+  const warm=phase===4||phase===5;
+  const coreColor=warm?'255,214,150':'230,201,143';
+  const accentColor=warm?'255,190,130':'143,211,232';
+
+  // 粒子：螺旋匯入奇點（回歸階段則緩緩散開沉降）
+  const calm=reducedMotion||$('reduceAnim').checked;
+  const dt=calm?.3:1;
+  const shownParticles=calm?particles.slice(0,38):particles;
+  for(const p of shownParticles){
+    if(!paused){
+      p.angle+=p.spin*.016*dt*(phase===2?1.5:1)*(isRest?.35:1);
+      p.radius+= (warm||isRest? p.speed*.3 : -p.speed)*.016*dt*(phase===0?.55:1);
+      if(p.radius<.03)Object.assign(p,newParticle(false));
+      if(p.radius>1.25)Object.assign(p,newParticle(false),{radius:.1+Math.random()*.3});
+    }
+    const pr=p.radius*R*1.55;
+    const x=cx+Math.cos(p.angle)*pr,y=cy+Math.sin(p.angle)*pr*.92+(isRest?Math.sin(t*.25+p.angle*3)*7:0);
+    const a=Math.max(0,Math.min(.85,(1-p.radius)*1.1))*(phase===-1?.55:.85);
+    ctx2d.fillStyle=p.hue<.62?`rgba(${coreColor},${a})`:`rgba(${accentColor},${a})`;
+    ctx2d.beginPath();ctx2d.arc(x,y,p.size,0,Math.PI*2);ctx2d.fill();
+  }
+
+  // 呼吸光暈
+  const haloR=R*(.52+bLevel*.5);
+  const halo=ctx2d.createRadialGradient(cx,cy,0,cx,cy,haloR);
+  halo.addColorStop(0,`rgba(${coreColor},${.34+bLevel*.22})`);
+  halo.addColorStop(.45,`rgba(${accentColor},${.10+bLevel*.08})`);
+  halo.addColorStop(1,'rgba(0,0,0,0)');
+  ctx2d.fillStyle=halo;ctx2d.beginPath();ctx2d.arc(cx,cy,haloR,0,Math.PI*2);ctx2d.fill();
+
+  // 同心環（隨呼吸脹縮；朗讀時多一圈聲波漣漪）
+  for(let i=0;i<3;i++){
+    const rr=R*(.34+i*.3)*(0.92+bLevel*.16)+Math.sin(t*.6+i*1.3)*2;
+    ctx2d.strokeStyle=`rgba(${i===1?accentColor:coreColor},${.34-i*.08})`;
+    ctx2d.lineWidth=1.2;ctx2d.beginPath();
+    ctx2d.arc(cx,cy,rr,t*.05*(i%2?-1:1)+i,t*.05*(i%2?-1:1)+i+Math.PI*1.72);ctx2d.stroke();
+  }
+  if(speakingNow&&!reducedMotion){
+    const rp=((t*0.55)%1)*R*1.25+R*.12;
+    ctx2d.strokeStyle=`rgba(${coreColor},${.35*(1-(t*0.55)%1)})`;
+    ctx2d.lineWidth=1.6;ctx2d.beginPath();ctx2d.arc(cx,cy,rp,0,Math.PI*2);ctx2d.stroke();
+  }
+
+  // 本課幾何
+  const lesson=run&&running||run&&paused?run.lesson:selected();
+  const type=lesson[7]||'point';
+  const nodes=geometryNodes(type,cx,cy,R);
+  let geoAlpha=phase===-1?.5:phase===0?.3:phase===4?.32:phase===5?.45:.92;
+  let reveal=1;
+  if(phase===1&&run){ // 構建：依本段進度逐漸成形
+    const start=phaseIndex>0?run.ends[phaseIndex-1]:0;
+    reveal=Math.min(1,Math.max(.06,(elapsed-start)/Math.max(1,run.ends[phaseIndex]-start)*1.6));
+  }
+  if(nodes.length){
+    ctx2d.save();ctx2d.globalAlpha=geoAlpha;
+    // 連線
+    ctx2d.strokeStyle=`rgba(${accentColor},.5)`;ctx2d.lineWidth=1;
+    const link=(a,b)=>{ctx2d.beginPath();ctx2d.moveTo(a[0],a[1]);ctx2d.lineTo(b[0],b[1]);ctx2d.stroke()};
+    if(type==='lines'||type==='axes'){for(let i=0;i<nodes.length;i+=2)link(nodes[i],nodes[i+1])}
+    else if(type==='modules'){link(nodes[0],nodes[1]);link(nodes[1],nodes[2]);link(nodes[2],nodes[0])}
+    else if(type==='branch'){link(nodes[0],nodes[2]);link(nodes[2],nodes[1]);link(nodes[2],nodes[3])}
+    else{ // 網格：連相鄰節點（依距離）
+      const maxD=R*.62;
+      for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+        const d=Math.hypot(nodes[i][0]-nodes[j][0],nodes[i][1]-nodes[j][1]);
+        if(d<maxD)link(nodes[i],nodes[j]);
+      }
+    }
+    // 節點
+    const visible=Math.max(1,Math.ceil(nodes.length*reveal));
+    const scanIdx=phase===3?Math.floor(t*.9)%nodes.length:-1;
+    nodes.forEach((n,i)=>{
+      if(i>=visible)return;
+      const pulse=i===scanIdx?1.9:1+.25*Math.sin(t*1.6+i*1.1);
+      const nr=(type.startsWith('grid')&&nodes.length>12?3.4:4.6)*pulse;
+      const g=ctx2d.createRadialGradient(n[0],n[1],0,n[0],n[1],nr*3.2);
+      g.addColorStop(0,`rgba(${i===scanIdx?'255,240,200':coreColor},.95)`);
+      g.addColorStop(1,'rgba(0,0,0,0)');
+      ctx2d.fillStyle=g;ctx2d.beginPath();ctx2d.arc(n[0],n[1],nr*3.2,0,Math.PI*2);ctx2d.fill();
+      ctx2d.fillStyle='#fff6e0';ctx2d.beginPath();ctx2d.arc(n[0],n[1],Math.max(1.6,nr*.45),0,Math.PI*2);ctx2d.fill();
+    });
+    // 操作階段：光球在節點間移動並留下軌跡
+    if(phase===2&&nodes.length>1&&!paused){
+      const seg=2.6,total=nodes.length;
+      const ft=(t% (seg*total))/seg,idx=Math.floor(ft),fr=ft-idx;
+      const a=nodes[idx%total],b=nodes[(idx+1)%total];
+      const e=fr<.5?2*fr*fr:1-Math.pow(-2*fr+2,2)/2;
+      const bx=a[0]+(b[0]-a[0])*e,by=a[1]+(b[1]-a[1])*e-Math.sin(e*Math.PI)*10;
+      trail.push([bx,by]);if(trail.length>26)trail.shift();
+      trail.forEach((p,i)=>{ctx2d.fillStyle=`rgba(${accentColor},${i/trail.length*.5})`;
+        ctx2d.beginPath();ctx2d.arc(p[0],p[1],1+i/trail.length*3,0,Math.PI*2);ctx2d.fill()});
+      const g=ctx2d.createRadialGradient(bx,by,0,bx,by,20);
+      g.addColorStop(0,'rgba(255,248,225,.98)');g.addColorStop(.35,`rgba(${coreColor},.75)`);g.addColorStop(1,'rgba(0,0,0,0)');
+      ctx2d.fillStyle=g;ctx2d.beginPath();ctx2d.arc(bx,by,20,0,Math.PI*2);ctx2d.fill();
+    }else if(phase!==2)trail=[];
+    ctx2d.restore();
+  }
+
+  // 依大境界的專屬想像場景
+  const rankIdx=isRest?-1:+$('rank').value;
+  ctx2d.save();
+  if(isRest&&(phase>=0)){ // 休息課：柔和波紋
+    for(let i=0;i<3;i++){
+      const rp=((t*.07+i/3)%1)*R*1.7+R*.15;
+      ctx2d.strokeStyle=`rgba(${accentColor},${.20*(1-(t*.07+i/3)%1)})`;
+      ctx2d.lineWidth=1.4;ctx2d.beginPath();ctx2d.arc(cx,cy,rp,0,Math.PI*2);ctx2d.stroke();
+    }
+  }
+  if(rankIdx===2&&phase===2){ // 專家：流轉方向緩慢反轉、收放
+    const dir=Math.sin(t*.22)>=0?1:-1, breatheScale=.86+.22*(.5+.5*Math.sin(t*.45));
+    for(let i=0;i<8;i++){
+      const a=dir*t*.35+i*Math.PI/4, rr=R*1.12*breatheScale;
+      const x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*.92;
+      ctx2d.fillStyle=`rgba(${accentColor},.75)`;
+      ctx2d.beginPath();ctx2d.arc(x,y,2.6,0,Math.PI*2);ctx2d.fill();
+    }
+    ctx2d.strokeStyle=`rgba(${accentColor},.28)`;ctx2d.lineWidth=1;
+    ctx2d.beginPath();ctx2d.ellipse(cx,cy,R*1.12*breatheScale,R*1.03*breatheScale,0,0,Math.PI*2);ctx2d.stroke();
+  }
+  if(rankIdx===3&&(phase===1||phase===2)){ // 大師：中央物件形狀/光澤/方向緩慢變化
+    const sides=3+Math.floor((t/9)%4); // 三角→四邊→五邊→六邊
+    const rot=t*.12, morphR=R*.34*(0.9+bLevel*.18);
+    const sheen=ctx2d.createLinearGradient(cx-morphR,cy-morphR,cx+morphR,cy+morphR);
+    const shift=.5+.5*Math.sin(t*.5);
+    sheen.addColorStop(0,`rgba(${accentColor},${.16+shift*.2})`);
+    sheen.addColorStop(.5,`rgba(${coreColor},.34)`);
+    sheen.addColorStop(1,`rgba(${accentColor},${.36-shift*.2})`);
+    ctx2d.beginPath();
+    for(let i=0;i<sides;i++){
+      const a=rot+i*Math.PI*2/sides-Math.PI/2;
+      const x=cx+Math.cos(a)*morphR,y=cy+Math.sin(a)*morphR;
+      i?ctx2d.lineTo(x,y):ctx2d.moveTo(x,y);
+    }
+    ctx2d.closePath();ctx2d.fillStyle=sheen;ctx2d.fill();
+    ctx2d.strokeStyle=`rgba(${coreColor},.8)`;ctx2d.lineWidth=1.4;ctx2d.stroke();
+    // 方向指示
+    const da=t*.12-Math.PI/2;
+    ctx2d.strokeStyle=`rgba(255,246,224,.85)`;ctx2d.beginPath();
+    ctx2d.moveTo(cx,cy);ctx2d.lineTo(cx+Math.cos(da)*morphR*.92,cy+Math.sin(da)*morphR*.92);ctx2d.stroke();
+  }
+  if(rankIdx===4&&phase>=1&&phase<=4){ // 宗師：邊界裂開→重組→歸一
+    const crack=phase===4?Math.max(0,1-(elapsed-(run?run.ends[3]:0))/18):.35+.3*Math.sin(t*.3);
+    const segN=7;
+    ctx2d.lineWidth=2;ctx2d.lineCap='round';
+    for(let i=0;i<segN;i++){
+      const a0=i*Math.PI*2/segN+t*.03, gap=crack*.34;
+      const rr=R*1.28+crack*10*Math.sin(i*2.1+t*.4);
+      ctx2d.strokeStyle=`rgba(${i%2?accentColor:coreColor},${.55-crack*.18})`;
+      ctx2d.beginPath();ctx2d.arc(cx,cy,rr,a0+gap,a0+Math.PI*2/segN-gap);ctx2d.stroke();
+    }
+  }
+  ctx2d.restore();
+
+  // 奇點核心
+  const coreR=(5.5+bLevel*4.5)*(phase===5?1.35:1);
+  const core=ctx2d.createRadialGradient(cx,cy,0,cx,cy,coreR*4.4);
+  core.addColorStop(0,'rgba(255,252,240,1)');
+  core.addColorStop(.28,`rgba(${coreColor},.9)`);
+  core.addColorStop(1,'rgba(0,0,0,0)');
+  ctx2d.fillStyle=core;ctx2d.beginPath();ctx2d.arc(cx,cy,coreR*4.4,0,Math.PI*2);ctx2d.fill();
+  ctx2d.fillStyle='#fffdf4';ctx2d.beginPath();ctx2d.arc(cx,cy,coreR*.52,0,Math.PI*2);ctx2d.fill();
+
+  // 總進度弧（畫面外緣）
+  if(run&&(running||paused||state==='finished')){
+    const prog=Math.min(1,elapsed/run.total);
+    ctx2d.strokeStyle=`rgba(${coreColor},.85)`;ctx2d.lineWidth=3;ctx2d.lineCap='round';
+    ctx2d.beginPath();ctx2d.arc(cx,cy,Math.min(W,H)/2-7,-Math.PI/2,-Math.PI/2+prog*Math.PI*2);ctx2d.stroke();
+  }
+}
+
+/* ================= 3D 空間動畫（Three.js 本地載入；失敗自動退回 2D） =================
+   原點奇點 + X(左右/琥珀) Y(上下/青) Z(前後/綠) 三軸標籤 + 地面透視網格，
+   依課程幾何在立體空間中呈現節點、平面、邊界框與光點流轉；相機緩慢軌道旋轉，
+   可拖曳旋轉、雙指/按鈕縮放、重置視角，並可切回原 2D 平面模式。 */
+const AXIS_DEF=[
+  {key:'x',letter:'X',color:0xf0b46a,css:'#f0b46a',dir:[1,0,0],pos:'右',neg:'左'},
+  {key:'y',letter:'Y',color:0x8fd3e8,css:'#8fd3e8',dir:[0,1,0],pos:'上',neg:'下'},
+  {key:'z',letter:'Z',color:0x98d9c0,css:'#98d9c0',dir:[0,0,1],pos:'前',neg:'後'}];
+const S3={ready:false,autoRotate:!reducedMotion,layoutKey:'',layout:null,trans:1,
+  t:0,pathT:0,pathDir:1,geoAlpha:.9,pulse:1,frozenBreath:.5,lastHint:'',
+  cam:{az:.65,pol:1.12,rad:10.5,tAz:.65,tPol:1.12,tRad:10.5},
+  dragging:false,lastInteract:0,stageVisible:true,axisHL:{},trailHist:[],orbPos:null};
+function setSpaceHint(text){
+  if(text===S3.lastHint)return;S3.lastHint=text;$('spaceHint').textContent=text;
+}
+function glowTexture(){
+  const c=document.createElement('canvas');c.width=c.height=128;
+  const g=c.getContext('2d');
+  const grad=g.createRadialGradient(64,64,0,64,64,64);
+  grad.addColorStop(0,'rgba(255,250,230,1)');grad.addColorStop(.35,'rgba(255,230,170,.55)');
+  grad.addColorStop(1,'rgba(255,220,150,0)');
+  g.fillStyle=grad;g.fillRect(0,0,128,128);
+  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;return tex;
+}
+function drawLabel(sp,text,cssColor){
+  const {canvas,ctx,tex}=sp.userData;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const w=canvas.width,h=canvas.height,r=h/2-4;
+  ctx.beginPath();
+  ctx.moveTo(6+r,6);ctx.lineTo(w-6-r,6);ctx.arc(w-6-r,h/2,r,-Math.PI/2,Math.PI/2);
+  ctx.lineTo(6+r,h-6);ctx.arc(6+r,h/2,r,Math.PI/2,Math.PI*1.5);ctx.closePath();
+  ctx.fillStyle='rgba(9,15,24,.78)';ctx.fill();
+  ctx.lineWidth=5;ctx.strokeStyle=cssColor;ctx.stroke();
+  ctx.fillStyle='#f4f8fb';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font='700 '+(text.length>2?52:64)+'px "PingFang TC","Noto Sans TC","Microsoft JhengHei",-apple-system,sans-serif';
+  ctx.fillText(text,w/2,h/2+3);
+  tex.needsUpdate=true;
+}
+function makeLabel(text,cssColor,width){
+  const canvas=document.createElement('canvas');canvas.width=256;canvas.height=128;
+  const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));
+  sp.userData={canvas,ctx:canvas.getContext('2d'),tex,baseW:width,text,cssColor};
+  sp.scale.set(width,width/2,1);
+  drawLabel(sp,text,cssColor);
+  return sp;
+}
+/* ---- 依課程幾何產生 3D 佈局：節點、連線、平面、光點路徑、標籤 ---- */
+function layoutFor(lesson,rankIdx){
+  const V=(x,y,z)=>new THREE.Vector3(x,y,z),C=V(0,0,0);
+  const type=lesson[7]||'point',name=lesson[0];
+  const L={type,nodes:[],links:[],planes:[],path:[C],labels:[],hint:'',showBox:false};
+  const gridLinks=(cols,rows,off)=>{
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+      const i=off+r*cols+c;
+      if(c<cols-1)L.links.push([i,i+1]);
+      if(r<rows-1)L.links.push([i,i+cols]);
+    }};
+  if(isRest){
+    L.hint='休息課：波紋在下方緩緩擴散，光塵下沉，只是休息。';
+    L.path=Array.from({length:24},(_,i)=>{const a=i/24*Math.PI*2;return V(Math.cos(a)*2.3,-.7,Math.sin(a)*2.3)});
+    return L;
+  }
+  switch(type){
+    case 'lines': // 延線：左右 X 軸、上下 Y 軸四端點，光點往返
+      L.nodes=[V(-2.5,0,0),V(2.5,0,0),V(0,-2.5,0),V(0,2.5,0)];
+      L.links=[[0,1],[2,3]];
+      L.path=[C,L.nodes[0],L.nodes[1],C,L.nodes[3],L.nodes[2],C];
+      L.hint='延線：左右是 X 軸（琥珀），上下是 Y 軸（青色），光點沿軸往返再回原點。';
+      break;
+    case 'grid4':
+      if(rankIdx===0){ // 成面：垂直平面四節點
+        L.nodes=[V(-1.45,1.45,0),V(1.45,1.45,0),V(1.45,-1.45,0),V(-1.45,-1.45,0)];
+        L.planes=[{pos:C,rot:[0,0,0],w:2.9,h:2.9}];
+        L.hint='成面：四個節點在同一平面上，左上・右上・右下・左下。';
+      }else{ // 立柱：水平面四節點（前右・前左・後左・後右）
+        L.nodes=[V(1.7,0,1.7),V(-1.7,0,1.7),V(-1.7,0,-1.7),V(1.7,0,-1.7)];
+        L.planes=[{pos:C,rot:[-Math.PI/2,0,0],w:3.4,h:3.4}];
+        L.labels=L.nodes.map((p,i)=>({text:['前右','前左','後左','後右'][i],pos:p.clone().add(V(0,.55,0)),css:'#e6c98f'}));
+        L.hint='四個節點在水平面上成域：前右・前左・後左・後右，連線圍出範圍。';
+      }
+      L.links=[[0,1],[1,2],[2,3],[3,0],[0,2],[1,3]];
+      L.path=[...L.nodes,L.nodes[0]];
+      break;
+    case 'axes': // 立界/專家移動：三軸六方向 + 邊界框
+      L.nodes=[V(2.6,0,0),V(-2.6,0,0),V(0,2.6,0),V(0,-2.6,0),V(0,0,2.6),V(0,0,-2.6)];
+      L.links=[[0,1],[2,3],[4,5]];L.showBox=true;
+      L.path=[C,L.nodes[0],C,L.nodes[2],C,L.nodes[4],C,L.nodes[1],C,L.nodes[3],C,L.nodes[5],C];
+      L.hint='三軸六方向：左右 X・上下 Y・前後 Z，邊界框標出整個空間範圍。';
+      break;
+    case 'grid12':{ // 築域：上/中/下三層，每層四位
+      [1.55,0,-1.55].forEach(y=>{
+        L.nodes.push(V(1.5,y,1.5),V(-1.5,y,1.5),V(-1.5,y,-1.5),V(1.5,y,-1.5));
+        L.planes.push({pos:V(0,y,0),rot:[-Math.PI/2,0,0],w:3,h:3});
+      });
+      for(let layer=0;layer<3;layer++){
+        const o=layer*4;L.links.push([o,o+1],[o+1,o+2],[o+2,o+3],[o+3,o]);
+        if(layer<2)for(let i=0;i<4;i++)L.links.push([o+i,o+4+i]);
+      }
+      L.labels=[['上層',1.55],['中層',0],['下層',-1.55]].map(([text,y])=>
+        ({text,pos:V(2.45,y,0),css:'#8fd3e8'}));
+      L.path=[...L.nodes,L.nodes[0]];
+      L.hint='單區十二位：上層・中層・下層，每層四個節點，先一層再合併。';
+      break}
+    case 'grid24': case 'grid36':{ // 雙域/三域：前後分區的垂直節點牆
+      const zones=type==='grid24'?[[1.95,'前區'],[-1.95,'後區']]
+        :[[2.3,'前區'],[0,'中區'],[-2.3,'後區']];
+      const dx=type==='grid24'?1.2:1.05,dy=type==='grid24'?1.45:1.2;
+      zones.forEach(([z,label],zi)=>{
+        const off=L.nodes.length;
+        for(let r=0;r<3;r++)for(let c=0;c<4;c++)
+          L.nodes.push(V((c-1.5)*dx,(1-r)*dy,z));
+        gridLinks(4,3,off);
+        L.planes.push({pos:V(0,0,z),rot:[0,0,0],w:dx*3,h:dy*2});
+        L.labels.push({text:label,pos:V(0,dy+0.85,z),css:'#98d9c0'});
+      });
+      L.path=[...L.nodes,L.nodes[0]];
+      L.hint=type==='grid24'?'雙域二十四位：前區與後區各十二位，先確認區域，再找位置。'
+        :'三域三十六位：後區・中區・前區各十二位，按需回憶某一區。';
+      break}
+    case 'modules':{ // 大師模組/重構：三模組圍繞原點流轉
+      const names=name==='塑形'?['輸入','處理','輸出']:['記憶','分析','校正'];
+      L.nodes=[0,1,2].map(i=>{const a=-Math.PI/2+i*Math.PI*2/3;
+        return V(Math.cos(a)*2.35,0,Math.sin(a)*2.35)});
+      L.links=[[0,1],[1,2],[2,0]];
+      L.labels=L.nodes.map((p,i)=>({text:names[i],pos:p.clone().add(V(0,.6,0)),css:'#e6c98f'}));
+      L.path=[...L.nodes,L.nodes[0]];
+      L.hint='三個模組（'+names.join('・')+'）圍繞原點，資訊依序流轉交換。';
+      break}
+    case 'timeline': // 時序：過去在後、現在原點、未來在前（Z 軸）
+      L.nodes=[V(0,0,-2.6),V(0,0,0),V(0,0,2.6)];
+      L.links=[[0,1],[1,2]];
+      L.labels=[['過去',-2.6],['現在',0],['未來',2.6]].map(([text,z])=>
+        ({text,pos:V(0,.75,z),css:'#98d9c0'}));
+      L.path=[L.nodes[0],L.nodes[1],L.nodes[2],L.nodes[1],L.nodes[0]];
+      L.hint='時序沿 Z 軸排列：過去在後方、現在在原點、未來在前方。';
+      break;
+    case 'branch': // 衍界：一個問題分出三個假設
+      L.nodes=[V(-2.3,0,0),V(1.9,1.55,.7),V(2.3,0,-.9),V(1.9,-1.55,.5)];
+      L.links=[[0,1],[0,2],[0,3]];
+      L.labels=[{text:'問題',pos:V(-2.3,.65,0),css:'#e6c98f'},
+        ...[1,2,3].map(i=>({text:'假設'+['一','二','三'][i-1],
+          pos:L.nodes[i].clone().add(V(0,.6,0)),css:'#8fd3e8'}))];
+      L.path=[L.nodes[0],L.nodes[1],L.nodes[0],L.nodes[2],L.nodes[0],L.nodes[3],L.nodes[0]];
+      L.hint='衍界：左邊是一個問題，向右分出三個假設，逐一檢查證據。';
+      break;
+    default: // point 凝點/歸一：原點單點
+      L.hint=rankIdx===4?'歸一：邊界碎片重組後，慢慢回到正中央的原點奇點。'
+        :'凝點：原點奇點在正中央，粒子向它匯聚，先只知道它的位置。';
+      break;
+  }
+  if(rankIdx===2&&type!=='point')L.hint+='光點會依序流轉，方向也會反轉、收放。';
+  if(rankIdx===3)L.hint+='中央物件會改變形狀、光澤與旋轉方向。';
+  if(rankIdx===4&&type!=='point')L.hint+='外圍邊界會裂開、重組，最後歸一回原點。';
+  return L;
+}
+function currentLessonInfo(){
+  if(run&&(state==='running'||state==='paused'||state==='finished'))
+    return{lesson:run.lesson,rank:run.isRest?-1:Math.floor(run.lessonIndex/4),
+      key:run.isRest?'rest':'L'+run.lessonIndex};
+  const r=+$('rank').value||0;
+  return{lesson:selected(),rank:isRest?-1:r,
+    key:isRest?'rest':'L'+(r*4+(+$('lesson').value||0))};
+}
+function applyLayout(info){
+  const L=layoutFor(info.lesson,info.rank);
+  S3.layout=L;S3.layoutKey=info.key;S3.rank=info.rank;S3.trans=0;
+  S3.pathT=0;S3.pathDir=1;S3.trailHist=[];
+  const count=L.nodes.length;
+  S3.nodeBase=count>24?.72:count>12?.85:1;
+  S3.nodes.forEach((nd,i)=>{
+    nd.from.copy(nd.group.position);
+    nd.to.copy(i<count?L.nodes[i]:nd.group.position);
+    nd.active=i<count;
+  });
+  // 連線
+  S3.linkGeo.setDrawRange(0,L.links.length*2);
+  // 平面
+  S3.planes.forEach((pl,i)=>{
+    const def=L.planes[i];
+    pl.visible=!!def;
+    if(def){pl.position.copy(def.pos);pl.rotation.set(def.rot[0],def.rot[1],def.rot[2]);
+      pl.userData.w=def.w;pl.userData.h=def.h}
+  });
+  // 標籤
+  S3.labels.forEach((sp,i)=>{
+    const def=L.labels[i];
+    sp.visible=!!def;
+    if(def){sp.position.copy(def.pos);
+      if(sp.userData.text!==def.text||sp.userData.cssColor!==def.css){
+        sp.userData.text=def.text;sp.userData.cssColor=def.css;drawLabel(sp,def.text,def.css)}}
+  });
+  S3.boundary.visible=L.showBox||info.rank===4;
+  S3.master.visible=info.rank===3;
+  S3.shards.visible=S3.corners.visible=info.rank===4;
+  S3.ripple.visible=S3.rippleRings.visible=isRest;
+  S3.orb.visible=!(L.type==='point'&&!isRest);
+}
+function initSpace3D(){
+  if(S3.ready)return true;
+  if(typeof THREE==='undefined')return false;
+  try{
+    const canvas3d=$('stage3d');
+    const renderer=new THREE.WebGLRenderer({canvas:canvas3d,antialias:true,alpha:true});
+    renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+    if('outputColorSpace' in renderer)renderer.outputColorSpace=THREE.SRGBColorSpace;
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure=1.12;
+    const scene=new THREE.Scene();
+    scene.fog=new THREE.Fog(0x0d1624,13,26);
+    const camera=new THREE.PerspectiveCamera(45,1,.1,60);
+    S3.renderer=renderer;S3.scene=scene;S3.camera=camera;
+    const glowTex=glowTexture();S3.glowTex=glowTex;
+
+    scene.add(new THREE.AmbientLight(0xdfeaf5,.85));
+    const key=new THREE.DirectionalLight(0xfff1d6,1.7);key.position.set(5,8,6);scene.add(key);
+    const rim=new THREE.DirectionalLight(0x8fd3e8,.9);rim.position.set(-6,3,-7);scene.add(rim);
+    const coreLight=new THREE.PointLight(0xe6c98f,26,0,2);coreLight.position.set(0,1.4,2.2);scene.add(coreLight);
+
+    // 地面透視網格（深度參照）
+    const floor=new THREE.GridHelper(10,20,0x46688c,0x24384f);
+    floor.position.y=-2.4;
+    floor.material.transparent=true;floor.material.opacity=.5;floor.material.depthWrite=false;
+    scene.add(floor);
+    // 總進度弧（地面外圈）
+    const progPts=[];
+    for(let i=0;i<=96;i++){const a=i/96*Math.PI*2;progPts.push(new THREE.Vector3(Math.sin(a)*4.15,-2.36,Math.cos(a)*4.15))}
+    S3.progressGeo=new THREE.BufferGeometry().setFromPoints(progPts);
+    S3.progress=new THREE.Line(S3.progressGeo,
+      new THREE.LineBasicMaterial({color:0xe6c98f,transparent:true,opacity:.9}));
+    S3.progress.visible=false;scene.add(S3.progress);
+
+    // 三軸：不同顏色 + 方向標籤 + 箭頭
+    S3.axes={};
+    AXIS_DEF.forEach(ax=>{
+      const d=new THREE.Vector3(...ax.dir),len=2.82;
+      const geo=new THREE.BufferGeometry().setFromPoints(
+        [d.clone().multiplyScalar(-len),d.clone().multiplyScalar(len)]);
+      const lineMat=new THREE.LineBasicMaterial({color:ax.color,transparent:true,opacity:.6});
+      scene.add(new THREE.Line(geo,lineMat));
+      const cone=new THREE.Mesh(new THREE.ConeGeometry(.13,.38,20),
+        new THREE.MeshBasicMaterial({color:ax.color,transparent:true,opacity:.95}));
+      cone.position.copy(d.clone().multiplyScalar(len+.16));
+      cone.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d);
+      scene.add(cone);
+      const tail=new THREE.Mesh(new THREE.SphereGeometry(.07,14,14),
+        new THREE.MeshBasicMaterial({color:ax.color,transparent:true,opacity:.8}));
+      tail.position.copy(d.clone().multiplyScalar(-len));scene.add(tail);
+      const labelPos=makeLabel(ax.pos,ax.css,.76);
+      labelPos.position.copy(d.clone().multiplyScalar(len+.7));scene.add(labelPos);
+      const labelNeg=makeLabel(ax.neg,ax.css,.76);
+      labelNeg.position.copy(d.clone().multiplyScalar(-len-.7));scene.add(labelNeg);
+      S3.axes[ax.key]={def:ax,lineMat,cone,labelPos,labelNeg};
+      S3.axisHL[ax.key+'+']=0;S3.axisHL[ax.key+'-']=0;
+    });
+
+    // 原點奇點光核 + 呼吸環
+    S3.core=new THREE.Group();scene.add(S3.core);
+    const coreInner=new THREE.Mesh(new THREE.SphereGeometry(.17,28,28),
+      new THREE.MeshBasicMaterial({color:0xfff8e6}));
+    S3.core.add(coreInner);
+    S3.coreOuter=new THREE.Mesh(new THREE.SphereGeometry(.32,32,32),
+      new THREE.MeshStandardMaterial({color:0xe6c98f,emissive:0xa87c2e,emissiveIntensity:.9,
+        roughness:.25,metalness:.35,transparent:true,opacity:.88}));
+    S3.core.add(S3.coreOuter);
+    S3.coreGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,
+      opacity:.85,depthWrite:false,blending:THREE.AdditiveBlending}));
+    S3.coreGlow.scale.set(2.6,2.6,1);S3.core.add(S3.coreGlow);
+    S3.rings=[[.85,0xe6c98f,1.15,.2],[1.18,0x8fd3e8,.35,1.25],[1.5,0xe6c98f,1.45,-.3]].map(([r,color,rx,rz])=>{
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(r,.013,10,90),
+        new THREE.MeshBasicMaterial({color,transparent:true,opacity:.5,depthWrite:false}));
+      ring.rotation.set(rx,0,rz);S3.core.add(ring);return ring;
+    });
+    // 朗讀聲波環
+    S3.speakRing=new THREE.Mesh(new THREE.TorusGeometry(1,.016,10,80),
+      new THREE.MeshBasicMaterial({color:0xe6c98f,transparent:true,opacity:0,depthWrite:false}));
+    scene.add(S3.speakRing);
+
+    // 邊界框
+    S3.boundary=new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(5.4,5.4,5.4)),
+      new THREE.LineBasicMaterial({color:0x8fd3e8,transparent:true,opacity:.3}));
+    scene.add(S3.boundary);
+    // 宗師：邊界角碎片 + 漂浮碎片
+    S3.corners=new THREE.Group();scene.add(S3.corners);
+    for(let i=0;i<8;i++){
+      const corner=new THREE.Vector3(i&1?2.7:-2.7,i&2?2.7:-2.7,i&4?2.7:-2.7);
+      const frag=new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(.8,.8,.8)),
+        new THREE.LineBasicMaterial({color:i%2?0x8fd3e8:0xe6c98f,transparent:true,opacity:0}));
+      frag.position.copy(corner);frag.userData.corner=corner;S3.corners.add(frag);
+    }
+    S3.shards=new THREE.Group();scene.add(S3.shards);
+    for(let i=0;i<16;i++){
+      const dir=new THREE.Vector3(Math.random()*2-1,Math.random()*2-1,Math.random()*2-1).normalize();
+      const shard=new THREE.Mesh(new THREE.TetrahedronGeometry(.12+Math.random()*.1),
+        new THREE.MeshStandardMaterial({color:i%2?0x8fd3e8:0xe6c98f,emissive:i%2?0x123a47:0x6b4d16,
+          roughness:.35,metalness:.4,transparent:true,opacity:.95}));
+      shard.userData={dir,spin:(Math.random()-.5)*1.4,phase:Math.random()*6.28};
+      S3.shards.add(shard);
+    }
+
+    // 大師：中央 3D 物件（形狀/材質/旋轉方向依階段改變）
+    S3.master=new THREE.Group();scene.add(S3.master);
+    S3.masterShapes=[
+      new THREE.Mesh(new THREE.SphereGeometry(.95,40,40),
+        new THREE.MeshStandardMaterial({color:0xe6c98f,emissive:0x6b4d16,roughness:.22,metalness:.55})),
+      new THREE.Mesh(new THREE.BoxGeometry(1.4,1.4,1.4),
+        new THREE.MeshStandardMaterial({color:0x8fd3e8,emissive:0x123a47,roughness:.1,metalness:.15,transparent:true,opacity:.94})),
+      new THREE.Mesh(new THREE.ConeGeometry(.95,1.75,36),
+        new THREE.MeshStandardMaterial({color:0x98d9c0,emissive:0x173d2e,roughness:.55,metalness:.05})),
+      new THREE.Mesh(new THREE.TorusGeometry(.82,.3,22,56),
+        new THREE.MeshStandardMaterial({color:0xe8a2b4,emissive:0x4a1f2a,roughness:.3,metalness:.45}))
+    ];
+    S3.masterShapes.forEach(m=>{m.scale.setScalar(.001);S3.master.add(m)});
+
+    // 休息課：3D 波紋平面 + 擴散環
+    const rippleGeo=new THREE.PlaneGeometry(9.5,9.5,34,34);
+    S3.rippleBase=rippleGeo.attributes.position.array.slice();
+    S3.ripple=new THREE.Mesh(rippleGeo,new THREE.MeshBasicMaterial({color:0x8fd3e8,
+      wireframe:true,transparent:true,opacity:.26,depthWrite:false}));
+    S3.ripple.rotation.x=-Math.PI/2;S3.ripple.position.y=-1.7;scene.add(S3.ripple);
+    S3.rippleRings=new THREE.Group();scene.add(S3.rippleRings);
+    for(let i=0;i<3;i++){
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(1,.02,8,72),
+        new THREE.MeshBasicMaterial({color:0x98d9c0,transparent:true,opacity:.3,depthWrite:false}));
+      ring.rotation.x=Math.PI/2;ring.position.y=-1.55;S3.rippleRings.add(ring);
+    }
+
+    // 節點池（最多 36）+ 連線 + 平面 + 標籤
+    S3.nodes=[];
+    const nodeGeo=new THREE.SphereGeometry(.14,20,20);
+    for(let i=0;i<36;i++){
+      const group=new THREE.Group();
+      const mat=new THREE.MeshStandardMaterial({color:0xfff3d6,emissive:0xc9a45c,
+        emissiveIntensity:1.15,roughness:.3,metalness:.2,transparent:true});
+      const mesh=new THREE.Mesh(nodeGeo,mat);group.add(mesh);
+      const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,
+        opacity:.75,depthWrite:false,blending:THREE.AdditiveBlending}));
+      glow.scale.set(.95,.95,1);group.add(glow);
+      group.visible=false;scene.add(group);
+      S3.nodes.push({group,mat,glowMat:glow.material,
+        from:new THREE.Vector3(),to:new THREE.Vector3(),active:false,scale:0});
+    }
+    S3.linkPositions=new Float32Array(140*2*3);
+    S3.linkGeo=new THREE.BufferGeometry();
+    S3.linkGeo.setAttribute('position',new THREE.BufferAttribute(S3.linkPositions,3));
+    S3.linkMat=new THREE.LineBasicMaterial({color:0x8fd3e8,transparent:true,opacity:.45,depthWrite:false});
+    const links=new THREE.LineSegments(S3.linkGeo,S3.linkMat);
+    links.frustumCulled=false;scene.add(links);
+    S3.planes=[];
+    for(let i=0;i<3;i++){
+      const plane=new THREE.Mesh(new THREE.PlaneGeometry(1,1),
+        new THREE.MeshBasicMaterial({color:0x8fd3e8,transparent:true,opacity:.07,
+          side:THREE.DoubleSide,depthWrite:false}));
+      const edge=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(1,1)),
+        new THREE.LineBasicMaterial({color:0x8fd3e8,transparent:true,opacity:.4,depthWrite:false}));
+      plane.add(edge);plane.visible=false;scene.add(plane);S3.planes.push(plane);
+    }
+    S3.labels=[];
+    for(let i=0;i<6;i++){
+      const sp=makeLabel('','#e6c98f',1.02);sp.visible=false;scene.add(sp);S3.labels.push(sp);
+    }
+
+    // 流轉光點 + 軌跡
+    S3.orb=new THREE.Group();scene.add(S3.orb);
+    S3.orb.add(new THREE.Mesh(new THREE.SphereGeometry(.135,22,22),
+      new THREE.MeshBasicMaterial({color:0xfff6e0})));
+    const orbGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,
+      opacity:.95,depthWrite:false,blending:THREE.AdditiveBlending}));
+    orbGlow.scale.set(1.15,1.15,1);S3.orb.add(orbGlow);S3.orbGlowMat=orbGlow.material;
+    S3.orbPos=new THREE.Vector3();
+    S3.trailMeshes=[];
+    for(let i=0;i<22;i++){
+      const m=new THREE.Mesh(new THREE.SphereGeometry(.07,12,12),
+        new THREE.MeshBasicMaterial({color:0x8fd3e8,transparent:true,opacity:0,depthWrite:false}));
+      scene.add(m);S3.trailMeshes.push(m);
+    }
+
+    // 3D 空間粒子（遠近大小/透明度由透視與距離決定）
+    const P=reducedMotion?150:330;
+    S3.particleData=[];
+    const pos=new Float32Array(P*3),col=new Float32Array(P*3);
+    const gold=new THREE.Color(0xe6c98f),cyan=new THREE.Color(0x8fd3e8),green=new THREE.Color(0x98d9c0);
+    for(let i=0;i<P;i++){
+      const p=randomShellPoint();
+      S3.particleData.push({p,speed:.14+Math.random()*.3,swirl:(Math.random()-.5)*.25});
+      pos.set([p.x,p.y,p.z],i*3);
+      const c=Math.random()<.55?gold:Math.random()<.7?cyan:green;
+      col.set([c.r,c.g,c.b],i*3);
+    }
+    S3.particleGeo=new THREE.BufferGeometry();
+    S3.particleGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    S3.particleGeo.setAttribute('color',new THREE.BufferAttribute(col,3));
+    S3.particles=new THREE.Points(S3.particleGeo,new THREE.PointsMaterial({size:.1,map:glowTex,
+      transparent:true,opacity:.85,depthWrite:false,vertexColors:true,
+      blending:THREE.AdditiveBlending,sizeAttenuation:true}));
+    S3.particles.frustumCulled=false;scene.add(S3.particles);
+
+    S3.ready=true;
+    applyLayout(currentLessonInfo());
+    resizeSpace3D();
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{
+      AXIS_DEF.forEach(ax=>{const a=S3.axes[ax.key];
+        drawLabel(a.labelPos,ax.pos,ax.css);drawLabel(a.labelNeg,ax.neg,ax.css)});
+      S3.labels.forEach(sp=>{if(sp.visible)drawLabel(sp,sp.userData.text,sp.userData.cssColor)});
+    });
+    requestAnimationFrame(spaceLoop);
+    return true;
+  }catch(e){S3.ready=false;return false}
+}
+function randomShellPoint(){
+  const r=2.1+Math.random()*3.6;
+  const v=new THREE.Vector3(Math.random()*2-1,Math.random()*2-1,Math.random()*2-1);
+  if(v.lengthSq()<.01)v.set(1,0,0);
+  return v.normalize().multiplyScalar(r);
+}
+function resizeSpace3D(){
+  if(!S3.ready)return;
+  const box=$('stageBox'),w=Math.max(280,box.clientWidth),h=Math.max(280,box.clientHeight);
+  S3.renderer.setSize(w,h,false);
+  S3.camera.aspect=w/h;S3.camera.updateProjectionMatrix();
+}
+function setMode3d(on){
+  if(on&&!initSpace3D()){
+    mode3d=false;
+    $('toggle3d').disabled=true;$('toggle3d').textContent='3D 不可用';
+    $('toggle3d').setAttribute('aria-pressed','false');
+    ['autoRotate','resetView','zoomIn','zoomOut'].forEach(id=>$(id).disabled=true);
+    setSpaceHint('此裝置無法啟用 3D，已自動使用 2D 平面動畫。');
+    return;
+  }
+  mode3d=on;
+  $('stageBox').classList.toggle('mode-3d',on);
+  $('toggle3d').textContent=on?'3D 空間':'2D 平面';
+  $('toggle3d').setAttribute('aria-pressed',String(on));
+  ['autoRotate','resetView','zoomIn','zoomOut'].forEach(id=>$(id).disabled=!on);
+  if(on){resizeSpace3D();renderSpace3D(performance.now(),0)}
+  else setSpaceHint('目前是 2D 平面模式；按「3D 空間」可切回立體空間。');
+}
+function segmentHint(from,to,dirSign){
+  const d=to.clone().sub(from).multiplyScalar(dirSign);
+  const len=d.length();
+  if(len<.2)return'光點停留在原點奇點。';
+  const comps=[['X','右','左',d.x],['Y','上','下',d.y],['Z','前','後',d.z]]
+    .sort((a,b)=>Math.abs(b[3])-Math.abs(a[3]));
+  const [letter,posName,negName,val]=comps[0];
+  const dirName=val>=0?posName:negName;
+  const fromCenter=from.length()<.3&&dirSign>0||to.length()<.3&&dirSign<0;
+  const toCenter=to.length()<.3&&dirSign>0||from.length()<.3&&dirSign<0;
+  if(toCenter)return'光點正回到原點奇點。';
+  if(Math.abs(val)/len<.68)return'光點正移動到下一個節點。';
+  return fromCenter?'光點從原點出發，沿 '+letter+' 軸向'+dirName+'移動。'
+    :'光點正沿 '+letter+' 軸向'+dirName+'移動。';
+}
+let spaceLast=0;
+function spaceLoop(now){
+  requestAnimationFrame(spaceLoop);
+  if(!mode3d||document.hidden||!S3.stageVisible){spaceLast=now;return}
+  const dt=Math.min(.05,Math.max(0,(now-spaceLast)/1000||0));
+  spaceLast=now;
+  renderSpace3D(now,dt);
+}
+function renderSpace3D(now,dt){
+  if(!S3.ready)return;
+  const info=currentLessonInfo();
+  if(info.key!==S3.layoutKey)applyLayout(info);
+  const L=S3.layout,rank=S3.rank;
+  const running=state==='running',paused=state==='paused';
+  const phase=running||paused?phaseIndex:(state==='finished'?5:-1);
+  const calm=reducedMotion||$('reduceAnim').checked;
+  const motionDt=paused?0:dt*(calm?.45:1);
+  S3.t+=motionDt;
+  const t=S3.t;
+
+  // 呼吸（吸 4 秒、呼 6 秒）驅動奇點脹縮；暫停時凍結
+  const breath=breathState(now);
+  const breathOn=$('breathGuide').checked&&(running||state==='idle');
+  if(!paused)S3.frozenBreath=breathOn?breath.level:.5+.16*Math.sin(t*.5);
+  const b=S3.frozenBreath;
+  const warm=phase===4||phase===5;
+  S3.core.scale.setScalar(.82+b*.42);
+  S3.coreGlow.material.opacity=.62+b*.35;
+  S3.coreOuter.material.emissive.setHex(warm?0xb06a2e:0xa87c2e);
+  S3.rings.forEach((ring,i)=>{
+    ring.rotation.z+=motionDt*(i%2?-.14:.11);
+    ring.rotation.x+=motionDt*.05*(i-1);
+    ring.material.opacity=.3+b*.3-i*.06;
+    ring.scale.setScalar(.92+b*.18);
+  });
+  // 朗讀聲波環
+  if(speakingNow&&!reducedMotion){
+    const f=(t*.55)%1;
+    S3.speakRing.scale.setScalar(.55+f*2.4);
+    S3.speakRing.material.opacity=.45*(1-f);
+    S3.speakRing.lookAt(S3.camera.position);
+  }else S3.speakRing.material.opacity=0;
+
+  // 幾何透明度依階段平滑過渡
+  const alphaTarget=phase===-1?.95:phase===0?.42:phase===4?.5:phase===5?.68:1;
+  S3.geoAlpha+=(alphaTarget-S3.geoAlpha)*Math.min(1,dt*2.2);
+  const alpha=S3.geoAlpha;
+  // 專家收放
+  const pulseTarget=(rank===2&&(phase===2||phase===-1))?1+.07*Math.sin(t*.8):1;
+  S3.pulse+=(pulseTarget-S3.pulse)*Math.min(1,dt*3);
+  // 節點佈局過渡（平滑移動，不跳格）
+  S3.trans=Math.min(1,S3.trans+(paused?0:dt)/1.15);
+  const te=S3.trans<.5?2*S3.trans*S3.trans:1-Math.pow(-2*S3.trans+2,2)/2;
+  let revealCount=Infinity;
+  if(phase===1&&run&&phaseIndex===1){
+    const start=run.ends[0],prog=(elapsed-start)/Math.max(1,run.ends[1]-start);
+    revealCount=Math.max(0,prog*1.55)*Math.max(1,L.nodes.length);
+  }
+  const scanIdx=phase===3&&L.nodes.length?
+    Math.floor(t/(L.nodes.length>12?.55:1.1))%L.nodes.length:-1;
+  S3.nodes.forEach((nd,i)=>{
+    if(!nd.active&&nd.scale<.02){nd.group.visible=false;return}
+    const pos=nd.from.clone().lerp(nd.to,te);
+    pos.y+=Math.sin(te*Math.PI)*.22*Math.min(1,nd.from.distanceTo(nd.to)/3);
+    pos.multiplyScalar(S3.pulse);
+    nd.group.position.copy(pos);
+    let target=nd.active?S3.nodeBase:0;
+    if(phase===1)target*=Math.max(0,Math.min(1,revealCount-i));
+    else if(phase===0)target*=.62;
+    if(i===scanIdx)target*=1.75;
+    else if(phase===3)target*=.88;
+    target*=1+.1*Math.sin(t*1.7+i*1.13);
+    nd.scale+=(target-nd.scale)*Math.min(1,dt*5);
+    nd.group.visible=nd.scale>.02;
+    nd.group.scale.setScalar(Math.max(.001,nd.scale));
+    const dist=S3.camera.position.distanceTo(pos);
+    const fade=Math.max(.32,Math.min(1,1.38-dist/13)); // 遠處節點較淡
+    nd.mat.opacity=.96*alpha*fade;
+    nd.mat.emissiveIntensity=i===scanIdx?2.1:1.15;
+    nd.glowMat.opacity=.7*alpha*fade*(i===scanIdx?1.3:1);
+  });
+  // 連線跟隨節點
+  L.links.forEach(([a,b],i)=>{
+    const pa=S3.nodes[a].group.position,pb=S3.nodes[b].group.position;
+    S3.linkPositions.set([pa.x,pa.y,pa.z,pb.x,pb.y,pb.z],i*6);
+  });
+  S3.linkGeo.attributes.position.needsUpdate=true;
+  S3.linkMat.opacity=.5*alpha;
+  S3.planes.forEach(pl=>{
+    if(!pl.visible)return;
+    pl.scale.set(pl.userData.w*S3.pulse,pl.userData.h*S3.pulse,1);
+    pl.material.opacity=.075*alpha;
+    pl.children[0].material.opacity=.42*alpha;
+  });
+  S3.labels.forEach(sp=>{if(sp.visible)sp.material.opacity=.92*alpha});
+
+  // 邊界框與宗師裂開/重組/歸一
+  let crack=0,converge=0;
+  if(rank===4){
+    if(phase===-1)crack=.38+.16*Math.sin(t*.45);
+    else if(phase===0)crack=.16;
+    else if(phase===1)crack=.45;
+    else if(phase===2)crack=.72+.2*Math.sin(t*.5);
+    else if(phase===3)crack=.4;
+    else if(phase===4&&run){
+      const prog=Math.min(1,(elapsed-run.ends[3])/Math.max(1,run.ends[4]-run.ends[3]));
+      crack=.4*(1-prog);converge=prog;
+    }else if(phase===5){crack=0;converge=1}
+  }
+  if(S3.boundary.visible){
+    S3.boundary.material.opacity=(rank===4?.34*(1-crack*.55):.3)*alpha;
+    S3.boundary.scale.setScalar((1+crack*.07)*S3.pulse);
+    S3.boundary.rotation.y=rank===4?Math.sin(t*.12)*.05:0;
+  }
+  if(S3.corners.visible)S3.corners.children.forEach(frag=>{
+    frag.position.copy(frag.userData.corner).multiplyScalar(1+crack*.1);
+    frag.position.multiplyScalar(1-converge);
+    frag.scale.setScalar(Math.max(.001,(1-converge*.9)));
+    frag.material.opacity=crack*.95*alpha;
+    frag.rotation.set(t*.1,t*.13,0);
+  });
+  if(S3.shards.visible)S3.shards.children.forEach(shard=>{
+    const u=shard.userData;
+    shard.position.copy(u.dir).multiplyScalar((2.95+crack*.85+Math.sin(t*.7+u.phase)*.12)*(1-converge));
+    shard.scale.setScalar(Math.max(.001,1-converge*.88));
+    shard.rotation.x+=motionDt*u.spin;shard.rotation.y+=motionDt*u.spin*.7;
+    shard.material.opacity=.95*alpha;
+  });
+
+  // 大師中央物件：形狀依階段、旋轉方向依階段/時間改變
+  if(S3.master.visible){
+    const shapeIdx=phase===-1?Math.floor(t/10)%4:phase===0?0:phase===1?1:phase===2?2:phase===3?3:0;
+    S3.masterShapes.forEach((m,i)=>{
+      const target=i===shapeIdx?1:.001;
+      const s=m.scale.x+(target-m.scale.x)*Math.min(1,dt*2.4);
+      m.scale.setScalar(Math.max(.001,s));
+      m.visible=s>.03;
+      if(m.material.transparent)m.material.opacity=.94*alpha;
+    });
+    const dir=phase===3?-1:phase===2?(Math.floor(t/8)%2?-1:1):1;
+    S3.master.rotation.y+=motionDt*.38*dir;
+    S3.master.rotation.x=Math.sin(t*.4)*.22;
+    S3.master.position.y=Math.sin(t*.8)*.08;
+    S3.master.scale.setScalar(.9+b*.16);
+  }
+
+  // 休息課波紋
+  if(S3.ripple.visible){
+    const posAttr=S3.rippleGeoPos||(S3.rippleGeoPos=S3.ripple.geometry.attributes.position);
+    const arr=posAttr.array,base=S3.rippleBase;
+    for(let i=0;i<arr.length;i+=3){
+      arr[i+2]=Math.sin(base[i]*1.35+t*1.25)*.13+Math.cos(base[i+1]*1.1+t*.9)*.13;
+    }
+    posAttr.needsUpdate=true;
+    S3.ripple.material.opacity=.12+b*.1;
+    S3.rippleRings.children.forEach((ring,i)=>{
+      const f=(t*.09+i/3)%1;
+      ring.scale.setScalar(.6+f*3.6);
+      ring.material.opacity=.34*(1-f);
+    });
+  }
+
+  // 光點流轉（操作階段為主；待機時緩慢預覽路徑）
+  const path=L.path;
+  let segFrom=path[0],segTo=path[0];
+  if(path.length>1&&phase!==0&&phase!==4&&phase!==5&&phase!==3){
+    const segDur=(L.nodes.length>12?1.05:L.nodes.length>6?1.55:2.35)
+      *(calm?1.5:1)*(phase===-1?1.35:1);
+    if(!paused){
+      S3.pathT+=motionDt/segDur*S3.pathDir;
+      const total=path.length-1;
+      if(S3.pathT>=total||S3.pathT<0){
+        if(rank===2&&phase===2){ // 專家：流轉方向反轉
+          S3.pathDir*=-1;
+          S3.pathT=Math.max(0,Math.min(total,S3.pathT));
+        }else S3.pathT=((S3.pathT%total)+total)%total;
+      }
+    }
+    const seg=Math.min(path.length-2,Math.floor(S3.pathT));
+    const frac=S3.pathT-seg;
+    const e=frac<.5?2*frac*frac:1-Math.pow(-2*frac+2,2)/2;
+    segFrom=path[seg];segTo=path[seg+1];
+    const target=segFrom.clone().lerp(segTo,e).multiplyScalar(S3.pulse);
+    target.y+=Math.sin(e*Math.PI)*.16;
+    S3.orbPos.copy(target);
+  }else if(phase===3&&scanIdx>=0){
+    S3.orbPos.lerp(S3.nodes[scanIdx].group.position,Math.min(1,dt*4));
+    segFrom=segTo=S3.orbPos;
+  }else{
+    S3.orbPos.lerp(new THREE.Vector3(),Math.min(1,dt*2.4));
+  }
+  S3.orb.position.copy(S3.orbPos);
+  const orbScale=phase===4||phase===5?.55:1;
+  S3.orb.scale.setScalar(orbScale*(0.9+b*.25));
+  S3.orbGlowMat.opacity=.95*alpha;
+  // 軌跡
+  if(!paused&&S3.orb.visible){
+    S3.trailHist.unshift(S3.orbPos.clone());
+    if(S3.trailHist.length>46)S3.trailHist.pop();
+  }
+  S3.trailMeshes.forEach((m,i)=>{
+    const p=S3.trailHist[i*2];
+    if(p&&S3.orb.visible){m.position.copy(p);
+      m.material.opacity=.34*(1-i/S3.trailMeshes.length)*alpha;
+      m.scale.setScalar(1-i/S3.trailMeshes.length*.75)}
+    else m.material.opacity=0;
+  });
+
+  // 軸向高亮：光點沿哪個方向移動，對應標籤放大
+  let hlKey='';
+  if(path.length>1&&phase===2){
+    const d=segTo.clone().sub(segFrom).multiplyScalar(S3.pathDir);
+    const comps=[['x',d.x],['y',d.y],['z',d.z]].sort((a,b2)=>Math.abs(b2[1])-Math.abs(a[1]));
+    if(Math.abs(comps[0][1])>.4&&Math.abs(comps[0][1])/Math.max(.01,d.length())>.68)
+      hlKey=comps[0][0]+(comps[0][1]>=0?'+':'-');
+  }
+  AXIS_DEF.forEach(ax=>{
+    const a=S3.axes[ax.key];
+    ['+','-'].forEach(sign=>{
+      const k=ax.key+sign;
+      S3.axisHL[k]+=((k===hlKey?1:0)-S3.axisHL[k])*Math.min(1,dt*6);
+      const label=sign==='+'?a.labelPos:a.labelNeg;
+      const w=label.userData.baseW*(1+.38*S3.axisHL[k]);
+      label.scale.set(w,w/2,1);
+      label.material.opacity=.82+.18*S3.axisHL[k];
+    });
+    const hl=Math.max(S3.axisHL[ax.key+'+'],S3.axisHL[ax.key+'-']);
+    a.lineMat.opacity=.52+.48*hl;
+    a.cone.scale.setScalar(1+.35*S3.axisHL[ax.key+'+']);
+  });
+
+  // 粒子流動：匯入奇點／回歸時散開／休息時下沉
+  if(motionDt>0){
+    const posAttr=S3.particleGeo.attributes.position,arr=posAttr.array;
+    S3.particleData.forEach((pd,i)=>{
+      if(isRest){
+        pd.p.y-=motionDt*pd.speed*.55;
+        pd.p.x+=Math.sin(t*.5+i)*motionDt*.05;
+        if(pd.p.y<-2.6){pd.p.copy(randomShellPoint());pd.p.y=2.6+Math.random()}
+      }else{
+        const dir=warm?1:-1;
+        const speed=pd.speed*(phase===2?1.5:phase===0?.55:1)*(L.type==='point'?1.35:1);
+        const radial=pd.p.clone().normalize().multiplyScalar(dir*speed*motionDt);
+        const swirl=new THREE.Vector3(-pd.p.z,0,pd.p.x).normalize()
+          .multiplyScalar(pd.swirl*motionDt*(phase===2?1.6:1));
+        pd.p.add(radial).add(swirl);
+        const r=pd.p.length();
+        if(r<.38||r>6.2)pd.p.copy(randomShellPoint());
+      }
+      arr[i*3]=pd.p.x;arr[i*3+1]=pd.p.y;arr[i*3+2]=pd.p.z;
+    });
+    posAttr.needsUpdate=true;
+  }
+  S3.particles.material.opacity=calm?.55:.85;
+
+  // 總進度弧
+  if(run&&(running||paused||state==='finished')){
+    S3.progress.visible=true;
+    S3.progressGeo.setDrawRange(0,Math.max(2,Math.round(Math.min(1,elapsed/run.total)*96)+1));
+  }else S3.progress.visible=false;
+
+  // 操作提示（對照語音引導理解正在想像什麼）
+  let hint;
+  if(phase===-1)hint=L.hint;
+  else if(phase===0)hint='澄淨心思：先感受身體與呼吸，空間模型輕輕浮現。';
+  else if(phase===1)hint='構建模型：節點逐漸亮起成形，看著它們在空間中的位置。';
+  else if(phase===2)hint=path.length>1?segmentHint(segFrom,segTo,S3.pathDir):L.hint;
+  else if(phase===3)hint='自我驗證：光點逐一停在節點上，檢查每個位置。';
+  else if(phase===4)hint=rank===4?'回歸現實：邊界碎片重組歸一，回到原點，再回到身體。'
+    :'回歸現實：模型慢慢淡去，注意力回到身體。';
+  else hint=run&&run.completed===false?'本次練習已中斷，空間模型歸於平靜。'
+    :'練習完成，空間模型歸於平靜。';
+  setSpaceHint(hint);
+
+  // 相機：緩慢軌道旋轉 + 拖曳/縮放平滑跟隨
+  const cam=S3.cam;
+  if(S3.autoRotate&&!S3.dragging&&!paused&&now-S3.lastInteract>3000)
+    cam.tAz+=dt*(calm?.018:.05);
+  const follow=Math.min(1,dt*5.5);
+  cam.az+=(cam.tAz-cam.az)*follow;
+  cam.pol+=(cam.tPol-cam.pol)*follow;
+  cam.rad+=(cam.tRad-cam.rad)*follow;
+  S3.camera.position.set(
+    cam.rad*Math.sin(cam.pol)*Math.sin(cam.az),
+    cam.rad*Math.cos(cam.pol),
+    cam.rad*Math.sin(cam.pol)*Math.cos(cam.az));
+  S3.camera.lookAt(0,.05,0);
+  S3.renderer.render(S3.scene,S3.camera);
+}
+/* ---- 3D 控制：拖曳旋轉、雙指縮放、按鈕 ---- */
+(function bindSpaceControls(){
+  const canvas3d=$('stage3d'),pointers=new Map();
+  let lastX=0,lastY=0,pinchDist=0;
+  canvas3d.addEventListener('pointerdown',e=>{
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    lastX=e.clientX;lastY=e.clientY;S3.dragging=true;S3.lastInteract=performance.now();
+    try{canvas3d.setPointerCapture(e.pointerId)}catch(err){}
+    if(pointers.size===2){
+      const [a,b]=[...pointers.values()];
+      pinchDist=Math.hypot(a.x-b.x,a.y-b.y);
+    }
+  });
+  canvas3d.addEventListener('pointermove',e=>{
+    if(!pointers.has(e.pointerId))return;
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    S3.lastInteract=performance.now();
+    if(pointers.size===2){
+      const [a,b]=[...pointers.values()];
+      const d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(pinchDist>0)S3.cam.tRad=Math.max(5.5,Math.min(14,S3.cam.tRad*pinchDist/Math.max(20,d)));
+      pinchDist=d;return;
+    }
+    const dx=e.clientX-lastX,dy=e.clientY-lastY;
+    lastX=e.clientX;lastY=e.clientY;
+    S3.cam.tAz-=dx*.0052;
+    S3.cam.tPol=Math.max(.35,Math.min(1.45,S3.cam.tPol-dy*.0042));
+  });
+  const endPointer=e=>{
+    pointers.delete(e.pointerId);
+    if(!pointers.size)S3.dragging=false;
+    S3.lastInteract=performance.now();
+  };
+  canvas3d.addEventListener('pointerup',endPointer);
+  canvas3d.addEventListener('pointercancel',endPointer);
+  canvas3d.addEventListener('wheel',e=>{
+    e.preventDefault();
+    S3.cam.tRad=Math.max(5.5,Math.min(14,S3.cam.tRad*Math.exp(e.deltaY*.001)));
+    S3.lastInteract=performance.now();
+  },{passive:false});
+  $('toggle3d').onclick=()=>setMode3d(!mode3d);
+  const syncAutoBtn=()=>{
+    $('autoRotate').textContent='自動旋轉：'+(S3.autoRotate?'開':'關');
+    $('autoRotate').setAttribute('aria-pressed',String(S3.autoRotate));
+  };
+  $('autoRotate').onclick=()=>{S3.autoRotate=!S3.autoRotate;syncAutoBtn()};
+  syncAutoBtn();
+  $('resetView').onclick=()=>{S3.cam.tAz=.65;S3.cam.tPol=1.12;S3.cam.tRad=10.5;
+    S3.lastInteract=performance.now()};
+  $('zoomIn').onclick=()=>{S3.cam.tRad=Math.max(5.5,S3.cam.tRad*.85)};
+  $('zoomOut').onclick=()=>{S3.cam.tRad=Math.min(14,S3.cam.tRad*1.18)};
+  window.addEventListener('resize',resizeSpace3D);
+  if(window.ResizeObserver)new ResizeObserver(resizeSpace3D).observe($('stageBox'));
+  if(window.IntersectionObserver)
+    new IntersectionObserver(entries=>{S3.stageVisible=entries[0].isIntersecting})
+      .observe($('stageBox'));
+  setMode3d(true); // 預設 3D；WebGL/函式庫不可用時自動退回 2D
+})();
+
+/* ---- 長段落中段的輕柔提醒（避免長時間死寂） ---- */
+const reminders=[
+ ['很好，就這樣停留在當下。','分心了也沒關係，輕輕回來就好。','肩膀放鬆，自然呼吸。'],
+ ['繼續看著那個中心，不需要用力。','畫面不清楚也沒關係，知道它在就好。','慢慢來，讓模型自己穩定下來。'],
+ ['一步一步來，每一步都確認位置。','如果亂了，回到原點，再重新開始。','保持輕鬆，操作本身就是練習。'],
+ ['在心裡再確認一次，剛才的每一步。','不確定也沒關係，誠實覺察就好。','慢慢檢查，不需要急著給答案。'],
+ ['很好，準備回到身體。','感受椅子與地面的支撐。','慢慢睜開眼睛，不需要急。']
+];
+function speakReminder(){
+  const phase=Math.max(0,phaseIndex);
+  const lines=reminders[phase]||reminders[0];
+  const idx=reminderIdx++%lines.length;
+  const text=lines[idx];
+  lastVoiceAt=performance.now();
+  if($('quiet').checked){
+    const sub=$('subtitle');sub.textContent=text;sub.classList.add('on');
+    setTimeout(()=>{if(!speakingNow)sub.classList.remove('on')},5200);
+    return;
+  }
+  if(isAIVoice()){playClip(text,'reminder-'+phase+'-'+idx,{subtitleOnly:true,volume:.72});return}
+  const sub=$('subtitle');sub.textContent=text;sub.classList.add('on');
+  setTimeout(()=>{if(!speakingNow)sub.classList.remove('on')},5200);
+  if(!synth||!window.SpeechSynthesisUtterance)return;
+  const u=new SpeechSynthesisUtterance(text);
+  applyVoice(u);u.rate=Math.min(.9,+$('rate').value);u.pitch=+$('pitch').value-.02;u.volume=.72;
+  u.onstart=()=>duckAmbient(true);u.onend=()=>duckAmbient(false);u.onerror=()=>duckAmbient(false);
+  try{synth.speak(u)}catch(e){}
+}
+function maybeRemind(){
+  if(state!=='running'||phaseIndex<0||speakingNow)return;
+  const remain=run.ends[phaseIndex]-elapsed;
+  if(remain>38&&performance.now()-lastVoiceAt>52000)speakReminder();
+}
+
+/* ================= 流程控制 ================= */
+function drawChips(i){
+  $('chips').replaceChildren(...phaseNames.map((_,j)=>{
+    const e=document.createElement('span');e.className=j<i?'done':j===i?'active':'';return e}));
+  $('chipLabels').replaceChildren(...['澄淨心思','構建模型','操作維持','自我驗證','回歸現實'].map((n,j)=>{
+    const e=document.createElement('span');e.textContent=n;e.className=j===i?'active':'';return e}));
+}
+function refreshPlan(){
+  const l=selected();
+  $('rest').classList.toggle('rest-on',isRest);
+  $('rest').setAttribute('aria-pressed',isRest);
+  $('rest').textContent=isRest?'已選休息課 · 按開始休息':'切換休息課 · 5 分鐘';
+  $('start').textContent=isRest?'開始休息':'開始修煉';
+  ['rank','lesson','duration'].forEach(id=>$(id).disabled=isRest||state==='running'||state==='paused');
+  $('target').textContent='本次目標：'+l[1];
+  $('clock').textContent=format((isRest?5:+$('duration').value)*60);
+  $('phase').textContent='準備就緒';$('phaseTime').textContent='剩餘總時間';
+  $('script').textContent='按下開始修煉，聆聽分段引導。3D 空間會呈現「'+l[0]+'」的原點、三軸與節點位置，隨呼吸緩緩脹縮。';
+  $('outline').replaceChildren(...phases(l).map((x,i)=>{
+    const li=document.createElement('li');
+    const b=document.createElement('b');b.textContent=phaseNames[i]+'：';
+    li.append(b,document.createTextNode(x));return li}));
+  drawChips(-1);
+}
+async function acquireWake(){
+  if(!navigator.wakeLock){if(state==='running')$('wakeNote').textContent='螢幕保持開啟：此瀏覽器不支援，請手動調整自動鎖定時間';return}
+  if(document.hidden||state!=='running')return;
+  try{const lock=await navigator.wakeLock.request('screen');
+    if(state!=='running')await lock.release();
+    else{wake=lock;$('wakeNote').textContent='螢幕保持開啟：已啟用（練習中不熄屏）';
+      lock.addEventListener('release',()=>{if(state==='running')$('wakeNote').textContent='螢幕保持開啟：已釋放，請留意裝置自動鎖定'})}}
+  catch(e){$('wakeNote').textContent='螢幕保持開啟：此裝置未允許，請手動調整自動鎖定時間'}
+}
 function releaseWake(){if(wake){wake.release().catch(()=>{});wake=null}}
-function lockUI(on){['rank','lesson','duration','rate','voice','rest','preview'].forEach(id=>$(id).disabled=on);$('start').disabled=on;$('pause').disabled=!on;$('stop').disabled=!on;$('repeat').disabled=!on;$('pause').textContent='暫停'}
-function phaseFor(sec){let i=run.ends.findIndex(v=>sec<v);return i<0?4:i}
-function paint(){let i=phaseFor(elapsed);$('clock').textContent=format(run.total-elapsed);$('phaseTime').textContent='本段剩餘 '+format(run.ends[i]-elapsed);$('progress').setAttribute('stroke-dashoffset',276.46*(1-elapsed/run.total));if(i!==phaseIndex){phaseIndex=i;$('phase').textContent=phaseNames[i];$('script').textContent=run.texts[i];drawChips(i);speak(run.texts[i])}}
-function tick(){if(state!=='running')return;let now=performance.now();elapsed=Math.min(run.total,elapsed+(now-lastTick)/1000);lastTick=now;if(elapsed>=run.total){finish(true);return}paint()}
-function start(rest=false){if(state==='running'||state==='paused')return;isRest=rest;refreshPlan();const l=selected(),total=(rest?5:+$('duration').value)*60;let cum=0;run={name:l[0],rank:rest?'休息課':ranks[+$('rank').value],total,ends:weights.map(w=>{cum+=w;return Math.round(cum*total)}),texts:phases(l),lesson:l,date:new Date().toISOString()};run.ends[4]=total;elapsed=0;phaseIndex=-1;state='running';lastTick=performance.now();test=null;testResult=null;canLog=false;$('save').disabled=true;$('verifyPanel').classList.add('hidden');$('notice').textContent='';$('logContext').textContent='本次：'+run.rank+'／'+run.name;lockUI(true);paint();timer=setInterval(tick,200);acquireWake()}
-function pause(){if(state!=='running')return;tick();if(state!=='running')return;state='paused';clearInterval(timer);cancelSpeech();releaseWake();$('pause').textContent='繼續';$('notice').textContent='已暫停。繼續時會重聽本段引導。'}
-function resume(){if(state!=='paused')return;state='running';lastTick=performance.now();$('pause').textContent='暫停';$('notice').textContent='';speak(run.texts[phaseIndex]);timer=setInterval(tick,200);acquireWake()}
-function finish(completed){clearInterval(timer);cancelSpeech();releaseWake();state='finished';run.completed=completed;run.seconds=Math.round(elapsed);canLog=true;lockUI(false);$('save').disabled=false;$('clock').textContent=format(run.total-elapsed);$('phase').textContent=completed?'修煉完成':'已結束';$('phaseTime').textContent=completed?'本次練習完成':'已練習 '+format(elapsed);$('script').textContent='回到身體與周圍環境。你可以進行試煉，或直接記錄今天的體驗。';$('notice').textContent='';if(completed){drawChips(5);$('progress').setAttribute('stroke-dashoffset',0);speak('本次修煉結束。慢慢睜開眼睛，確認周圍環境。')}if(run.lesson[5]!=='manual')newTest();else{$('verifyPanel').classList.remove('hidden');$('testInfo').textContent='反思任務（沒有自動評分）';$('question').textContent=run.lesson[4];$('studyControls').classList.add('hidden');$('answers').replaceChildren();$('testStatus').textContent='請將結果寫入下方日誌。';$('newTest').classList.add('hidden')}}
+function lockUI(on){
+  ['rank','lesson','duration','rate','pitch','voice','rest','preview'].forEach(id=>$(id).disabled=on);
+  $('start').disabled=on;$('pause').disabled=!on;$('stop').disabled=!on;$('repeat').disabled=!on;
+  if(!on)['rank','lesson','duration'].forEach(id=>$(id).disabled=isRest);
+  $('pause').textContent='暫停';
+}
+function phaseFor(sec){const i=run.ends.findIndex(v=>sec<v);return i<0?4:i}
+function paint(){
+  const i=phaseFor(elapsed);
+  $('clock').textContent=format(run.total-elapsed);
+  const segStart=i>0?run.ends[i-1]:0;
+  $('phaseTime').textContent='本段剩餘 '+format(run.ends[i]-elapsed)+'／共 '+format(run.ends[i]-segStart)
+    +' · 總進度 '+Math.round(elapsed/run.total*100)+'%';
+  if(i!==phaseIndex){
+    const first=phaseIndex===-1;phaseIndex=i;
+    $('phase').textContent='第 '+(i+1)+' / 5 段 · '+phaseNames[i];drawChips(i);
+    if(!first)chime([523.25,587.33,659.25,783.99,440][i]);
+    pausedClip=null;
+    speak(run.texts[i],clipForPhase(i));
+    if(i<4)preloadClip(clipForPhase(i+1)); // 確保目前聲音語音包已載入（下一段直接解碼）
+  }
+}
+function tick(){
+  if(state!=='running')return;
+  const now=performance.now();
+  elapsed=Math.min(run.total,elapsed+(now-lastTick)/1000);lastTick=now;
+  if(elapsed>=run.total){finish(true);return}
+  paint();maybeRemind();
+}
+function start(){
+  if(state==='running'||state==='paused')return;
+  const rest=isRest;refreshPlan();
+  const l=selected(),total=(rest?5:+$('duration').value)*60;
+  let cum=0;
+  run={name:l[0],rank:rest?'休息課':ranks[+$('rank').value],total,isRest:rest,
+    lessonIndex:rest?-1:+$('rank').value*4 + +$('lesson').value,
+    ends:weights.map(w=>{cum+=w;return Math.round(cum*total)}),
+    texts:phases(l),lesson:l,date:new Date().toISOString()};
+  run.ends[4]=total;
+  elapsed=0;phaseIndex=-1;state='running';lastTick=performance.now();
+  breathStart=performance.now();
+  test=null;testResult=null;canLog=false;$('save').disabled=true;
+  $('verifyPanel').classList.add('hidden');$('notice').textContent='';
+  $('logContext').textContent='本次：'+run.rank+'／'+run.name;
+  lockUI(true);startAmbient();chime(523.25);paint();
+  timer=setInterval(tick,200);acquireWake();
+  document.querySelector('.stage').scrollIntoView({behavior:reducedMotion?'auto':'smooth',block:'center'});
+}
+function pause(){
+  if(state!=='running')return;
+  tick();if(state!=='running')return;
+  state='paused';clearInterval(timer);
+  // AI 音檔播放到一半時記住位置，繼續時從暫停處接續
+  const audio=$('voiceAudio');
+  pausedClip=(currentClip&&currentClip===clipForPhase(phaseIndex)&&audio&&!audio.ended
+    &&(!audio.duration||audio.currentTime<audio.duration-.2))
+    ?{clip:currentClip,text:currentClipText,time:audio.currentTime}:null;
+  cancelSpeech();releaseWake();stopAmbient();
+  $('wakeNote').textContent='已暫停，螢幕保持開啟已釋放；繼續時會重新啟用。';
+  $('pause').textContent='繼續';
+  $('notice').textContent=pausedClip?'已暫停。繼續時會從暫停處接續播放引導。':'已暫停。繼續後可按「重聽指引」再聽本段。';
+}
+function resume(){
+  if(state!=='paused')return;
+  state='running';lastTick=performance.now();breathStart=performance.now();
+  $('pause').textContent='暫停';$('notice').textContent='';
+  startAmbient();
+  lastVoiceAt=performance.now();
+  if(!$('quiet').checked&&isAIVoice()&&pausedClip){
+    // 從暫停處接續本段 AI 引導
+    const saved=pausedClip;pausedClip=null;
+    playClip(saved.text,saved.clip,{startAt:saved.time});
+    $('notice').textContent='已繼續，從暫停處接續播放本段引導。';
+  }else if(!$('quiet').checked&&isAIVoice()){
+    pausedClip=null;
+    playClip('我們繼續。','resume',{subtitleOnly:true,volume:.9});
+    $('notice').textContent='已繼續。本段指引可按「重聽指引」再聽一次。';
+  }else{
+    pausedClip=null;
+    if(!$('quiet').checked&&synth&&window.SpeechSynthesisUtterance){
+      const u=new SpeechSynthesisUtterance('我們繼續。'+phaseNames[phaseIndex]+'。');
+      applyVoice(u);u.rate=+$('rate').value;u.pitch=+$('pitch').value;u.volume=.85;
+      try{synth.speak(u)}catch(e){}
+    }
+    $('notice').textContent='已繼續。本段指引可按「重聽指引」再聽一次。';
+  }
+  timer=setInterval(tick,200);acquireWake();
+}
+function finish(completed){
+  if(!run||state==='idle'||state==='finished')return;
+  clearInterval(timer);pausedClip=null;cancelSpeech();releaseWake();stopAmbient();
+  $('wakeNote').textContent='';
+  state='finished';run.completed=completed;run.seconds=Math.round(elapsed);
+  canLog=true;lockUI(false);updateVoiceHint();$('save').disabled=false;
+  $('clock').textContent=format(run.total-elapsed);
+  $('phase').textContent=completed?'修煉完成':'已中斷（未完成）';
+  $('phaseTime').textContent=completed?'本次練習完整完成':'中斷於第 '+(phaseIndex+1)+' 段 · 已練習 '+format(elapsed);
+  $('script').textContent=completed
+    ?'回到身體與周圍環境。你可以進行試煉，或直接記錄今天的體驗。'
+    :'本次練習提前結束，已標示為中斷。先回到身體與周圍環境，休息一下；也可以記錄中斷的原因。';
+  $('notice').textContent='';
+  if(completed){drawChips(5);chime(659.25);
+    setTimeout(()=>chime(880),450);
+    speak('本次修煉結束。慢慢睜開眼睛，確認周圍環境。','finish')}
+  if(run.lesson[5]!=='manual')newTest();
+  else{
+    $('verifyPanel').classList.remove('hidden');
+    $('testInfo').textContent='反思任務（沒有自動評分）';
+    $('question').textContent=run.lesson[4];
+    $('studyControls').classList.add('hidden');
+    $('answers').replaceChildren();
+    $('testStatus').textContent='請將結果寫入下方日誌。';
+    $('newTest').classList.add('hidden');
+  }
+}
+
+/* ================= 試煉 ================= */
 const dirs=[['右',1,0,0],['左',-1,0,0],['上',0,1,0],['下',0,-1,0],['前',0,0,1],['後',0,0,-1]];
-function moveQ(steps){let path=Array.from({length:steps},()=>dirs[Math.floor(Math.random()*dirs.length)]),p=[0,0,0];path.forEach(d=>{p=p.map((v,i)=>v+d[i+1])});let fmt=a=>'('+a.join(', ')+')',correct=fmt(p),opts=new Set([correct]);while(opts.size<4){let q=[...p],k=Math.floor(Math.random()*3);q[k]+=Math.random()<.5?1:-1;opts.add(fmt(q))}return {prompt:'從 (0, 0, 0) 出發：'+path.map(d=>d[0]).join(' → ')+'。終點？',correct,options:shuffle([...opts])}}
-function newTest(){let l=run.lesson;if(l[5]==='manual')return;testResult=null;test={kind:l[5],index:0,score:0,questions:[],start:0};$('verifyPanel').classList.remove('hidden');$('newTest').classList.remove('hidden');$('answers').replaceChildren();$('testStatus').textContent='';if(l[5]==='memory'){let pool=shuffle(items).slice(0,l[6]);test.pool=pool;test.questions=shuffle(pool.map((v,i)=>({prompt:'節點 '+(i+1)+' 的物件是？',correct:v,options:shuffle([v,...shuffle(items.filter(x=>x!==v)).slice(0,3)])})));$('testInfo').textContent='先記憶物件配對，再按開始作答。可自行計時；同一測驗不代表通過境界。';$('question').replaceChildren(...pool.map((v,i)=>{let el=document.createElement('div');el.textContent=(i+1)+'．'+v;return el}));$('studyControls').classList.remove('hidden')}else{test.questions=Array.from({length:10},()=>moveQ(l[6]));$('testInfo').textContent='右、上、前為正；左、下、後為負。每步一單位。';$('studyControls').classList.add('hidden');test.start=performance.now();showQ()}}
-function showQ(){let q=test.questions[test.index];$('question').textContent=q.prompt;$('testStatus').textContent=`第 ${test.index+1} / ${test.questions.length} 題｜目前答對 ${test.score}`;$('answers').replaceChildren(...q.options.map(v=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>answer(v);return b}))}
-function answer(v){let q=test.questions[test.index];if(v===q.correct)test.score++;test.index++;if(test.index<test.questions.length){showQ();return}testResult={kind:test.kind,correct:test.score,total:test.questions.length,seconds:Math.round((performance.now()-test.start)/1000)};$('answers').replaceChildren();$('question').textContent=`答對 ${test.score} / ${test.questions.length} 題（${Math.round(100*test.score/test.questions.length)}%）`;$('testStatus').textContent='結果將帶入日誌。請在不同日期用新題目複測。'}
-function readLogs(){try{return JSON.parse(localStorage.getItem('singularity.logs.v1')||'[]')}catch(e){storageOK=false;return []}}
-function renderLogs(){let logs=readLogs();$('history').replaceChildren();if(!storageOK){$('history').textContent='瀏覽器本機儲存不可用。';return}if(!logs.length){$('history').textContent='尚無紀錄。';return}logs.slice(0,8).forEach(x=>{let d=document.createElement('div');d.className='record';let a=document.createElement('strong');a.textContent=x.rank+'／'+x.name;let b=document.createElement('div');b.className='muted';b.textContent=new Date(x.date).toLocaleString('zh-TW')+' · '+format(x.seconds)+(x.completed?' 完成':' 提前結束')+(x.test?' · '+x.test.correct+'/'+x.test.total:'');let c=document.createElement('div');c.className='muted';c.textContent='專注 '+x.focus+'/10 · 不適 '+x.comfort+'/10'+(x.notes?' · '+x.notes:'');d.append(a,b,c);$('history').append(d)})}
-function save(){if(!canLog||!run)return;for(let id of ['focus','comfort'])if($(id).value===''||!$(id).checkValidity()){$(id).reportValidity();return}let entry={date:run.date,rank:run.rank,name:run.name,seconds:run.seconds,completed:run.completed,focus:+$('focus').value,comfort:+$('comfort').value,notes:$('notes').value,test:testResult};try{localStorage.setItem('singularity.logs.v1',JSON.stringify([entry,...readLogs()]));canLog=false;$('save').disabled=true;$('logContext').textContent='本次紀錄已儲存於此瀏覽器。';$('notes').value='';renderLogs()}catch(e){$('logContext').textContent='無法儲存；請自行複製紀錄，或允許瀏覽器本機儲存。'}}
-function exportLogs(){let data=JSON.stringify(readLogs(),null,2),url=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='singularity-logs.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)}
-$('rank').replaceChildren(...ranks.map((r,i)=>new Option(r,i)));populateLessons();refreshPlan();loadVoices();if(synth)synth.addEventListener('voiceschanged',loadVoices);
-$('rank').onchange=()=>{isRest=false;populateLessons();refreshPlan()};['lesson','duration'].forEach(id=>$(id).onchange=()=>{isRest=false;refreshPlan()});$('start').onclick=()=>start(false);$('rest').onclick=()=>start(true);$('preview').onclick=()=>speak('歡迎來到奇點精神修煉。自然呼吸，保持舒適。');$('pause').onclick=()=>state==='paused'?resume():pause();$('stop').onclick=()=>finish(false);$('repeat').onclick=()=>{if(state==='paused'){$('notice').textContent='暫停中，請按繼續。';return}speak(run.texts[phaseIndex])};$('quiet').onchange=()=>{if($('quiet').checked)cancelSpeech()};$('studyDone').onclick=()=>{$('studyControls').classList.add('hidden');test.start=performance.now();showQ()};$('newTest').onclick=newTest;$('save').onclick=save;$('export').onclick=exportLogs;document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='running')pause();else if(!document.hidden&&state==='paused')$('notice').textContent='頁面離開時已暫停，請按繼續。'});renderLogs();if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').then(()=>{$('offline').textContent='離線快取已註冊；首次載入完成後可嘗試離線開啟。朗讀仍取決於裝置語音。'}).catch(()=>{$('offline').textContent='離線快取不可用，請保持網路連線。'});else $('offline').textContent='目前未啟用離線快取；建議使用 HTTPS 網站。';
-</script></body></html>
+function moveQ(steps){
+  const path=Array.from({length:steps},()=>dirs[Math.floor(Math.random()*dirs.length)]);
+  let p=[0,0,0];path.forEach(d=>{p=p.map((v,i)=>v+d[i+1])});
+  const fmt=a=>'('+a.join(', ')+')',correct=fmt(p),opts=new Set([correct]);
+  while(opts.size<4){const q=[...p],k=Math.floor(Math.random()*3);q[k]+=Math.random()<.5?1:-1;opts.add(fmt(q))}
+  return{prompt:'從 (0, 0, 0) 出發：'+path.map(d=>d[0]).join(' → ')+'。終點？',correct,options:shuffle([...opts])};
+}
+function newTest(){
+  if(!run)return;
+  const l=run.lesson;if(l[5]==='manual')return;
+  testResult=null;
+  test={kind:l[5],index:0,score:0,questions:[],start:0};
+  $('verifyPanel').classList.remove('hidden');
+  $('newTest').classList.remove('hidden');
+  $('answers').replaceChildren();$('testStatus').textContent='';
+  if(l[5]==='memory'){
+    const pool=shuffle(items).slice(0,l[6]);
+    test.pool=pool;
+    test.questions=shuffle(pool.map((v,i)=>({prompt:'節點 '+(i+1)+' 的物件是？',correct:v,
+      options:shuffle([v,...shuffle(items.filter(x=>x!==v)).slice(0,3)])})));
+    $('testInfo').textContent='先記憶物件配對，再按開始作答。可自行計時；同一測驗不代表通過境界。';
+    const grid=document.createElement('div');grid.className='study-grid';
+    pool.forEach((v,i)=>{const el=document.createElement('div');
+      const s=document.createElement('small');s.textContent='節點 '+(i+1);
+      el.append(s,document.createTextNode(v));grid.append(el)});
+    $('question').replaceChildren(grid);
+    $('studyControls').classList.remove('hidden');
+  }else{
+    test.questions=Array.from({length:10},()=>moveQ(l[6]));
+    $('testInfo').textContent='右、上、前為正；左、下、後為負。每步一單位。';
+    $('studyControls').classList.add('hidden');
+    test.start=performance.now();showQ();
+  }
+}
+function showQ(){
+  const q=test.questions[test.index];
+  $('question').textContent=q.prompt;
+  $('testStatus').textContent='第 '+(test.index+1)+' / '+test.questions.length+' 題｜目前答對 '+test.score;
+  $('answers').replaceChildren(...q.options.map(v=>{
+    const b=document.createElement('button');b.textContent=v;b.onclick=()=>answer(v,b);return b}));
+}
+function answer(v,btn){
+  if(!test||test.index>=test.questions.length)return;
+  if(btn&&btn.disabled)return; // 連點同一按鈕不跳題
+  [...$('answers').children].forEach(b=>b.disabled=true);
+  const q=test.questions[test.index];
+  if(v===q.correct)test.score++;
+  test.index++;
+  if(test.index<test.questions.length){showQ();return}
+  testResult={kind:test.kind,correct:test.score,total:test.questions.length,
+    seconds:Math.round((performance.now()-test.start)/1000)};
+  $('answers').replaceChildren();
+  $('question').textContent='答對 '+test.score+' / '+test.questions.length+' 題（'+Math.round(100*test.score/test.questions.length)+'%）';
+  $('testStatus').textContent='結果將帶入日誌。請在不同日期用新題目複測。';
+}
+
+/* ================= 日誌 ================= */
+function sanitizeLog(x){
+  if(!x||typeof x!=='object')return null;
+  const num=(v,lo,hi)=>{v=+v;return isFinite(v)?Math.min(hi,Math.max(lo,v)):lo};
+  const str=(v,max)=>typeof v==='string'?v.slice(0,max):'';
+  const date=str(x.date,40);
+  return{date:isNaN(Date.parse(date))?new Date(0).toISOString():date,
+    rank:str(x.rank,40),name:str(x.name,40),
+    seconds:Math.round(num(x.seconds,0,86400)),completed:x.completed===true,
+    focus:num(x.focus,0,10),comfort:num(x.comfort,0,10),
+    notes:str(x.notes,2000),
+    test:(x.test&&typeof x.test==='object')
+      ?{kind:str(x.test.kind,20),correct:Math.round(num(x.test.correct,0,1000)),
+        total:Math.round(num(x.test.total,0,1000)),
+        seconds:Math.round(num(x.test.seconds,0,86400))}:null};
+}
+function readLogs(){
+  let raw;
+  try{raw=localStorage.getItem('singularity.logs.v1');storageOK=true}
+  catch(e){storageOK=false;return[]}
+  try{
+    const parsed=JSON.parse(raw||'[]');
+    if(!Array.isArray(parsed))return[];
+    return parsed.map(sanitizeLog).filter(Boolean);
+  }catch(e){return[]} // 資料損壞時回傳空清單，儲存功能仍可覆寫修復
+}
+function renderLogs(){
+  const logs=readLogs();
+  $('history').replaceChildren();
+  if(!storageOK){$('history').textContent='瀏覽器本機儲存不可用。';$('logStats').textContent='';$('export').disabled=true;return}
+  $('export').disabled=!logs.length;
+  if(!logs.length){$('history').textContent='尚無紀錄。';$('logStats').textContent='';return}
+  const mins=Math.round(logs.reduce((s,x)=>s+(x.seconds||0),0)/60);
+  const done=logs.filter(x=>x.completed).length;
+  $('logStats').textContent='累計 '+logs.length+' 次練習 · 共 '+mins+' 分鐘 · 完整完成 '+done+' 次';
+  logs.slice(0,8).forEach(x=>{
+    const d=document.createElement('div');d.className='record';
+    const a=document.createElement('strong');a.textContent=x.rank+'／'+x.name;
+    const b=document.createElement('div');b.className='muted';
+    b.textContent=new Date(x.date).toLocaleString('zh-TW')+' · '+format(x.seconds)+(x.completed?' · 完整完成':' · 中斷未完成')+(x.test?' · 試煉 '+x.test.correct+'/'+x.test.total:'');
+    const c=document.createElement('div');c.className='muted';
+    c.textContent='專注 '+x.focus+'/10 · 不適 '+x.comfort+'/10'+(x.notes?' · '+x.notes:'');
+    d.append(a,b,c);$('history').append(d);
+  });
+}
+function save(){
+  if(!canLog||!run)return;
+  for(const id of['focus','comfort'])
+    if($(id).value===''||!$(id).checkValidity()){$(id).reportValidity();return}
+  const entry={date:run.date,rank:run.rank,name:run.name,seconds:run.seconds,
+    completed:run.completed,focus:Math.min(10,Math.max(0,+$('focus').value||0)),comfort:Math.min(10,Math.max(0,+$('comfort').value||0)),
+    notes:$('notes').value.slice(0,2000),test:testResult};
+  try{
+    localStorage.setItem('singularity.logs.v1',JSON.stringify([entry,...readLogs()]));
+    canLog=false;$('save').disabled=true;
+    $('logContext').textContent='本次紀錄已儲存於此瀏覽器。';
+    $('notes').value='';renderLogs();
+  }catch(e){$('logContext').textContent='無法儲存；請自行複製紀錄，或允許瀏覽器本機儲存。'}
+}
+function exportLogs(){
+  const url=URL.createObjectURL(new Blob([JSON.stringify(readLogs(),null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='singularity-logs.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+
+function clearResidue(){
+  test=null;testResult=null;canLog=false;$('save').disabled=true;
+  $('verifyPanel').classList.add('hidden');
+  $('answers').replaceChildren();$('testStatus').textContent='';
+  $('logContext').textContent='可在練習結束後填寫；測驗結果會在完成時帶入。';
+  if(state==='finished'){state='idle';run=null;phaseIndex=-1}
+}
+
+/* ================= 初始化與事件 ================= */
+$('rank').replaceChildren(...ranks.map((r,i)=>new Option(r,i)));
+populateLessons();refreshPlan();loadVoices();
+if(synth){
+  synth.addEventListener('voiceschanged',loadVoices);
+  // Android Chrome 等瀏覽器常延遲才載入聲音清單（尤其 Google 語音），
+  // 除 voiceschanged 外再延遲重抓幾次，確保清單完整出現。
+  [300,1000,2500,5000].forEach(ms=>setTimeout(loadVoices,ms));
+}
+resizeCanvas();requestAnimationFrame(drawStage);
+$('rank').onchange=()=>{cancelSpeech();pausedClip=null;isRest=false;populateLessons();clearResidue();refreshPlan()};
+['lesson','duration'].forEach(id=>$(id).onchange=()=>{cancelSpeech();pausedClip=null;isRest=false;clearResidue();refreshPlan()});
+$('voice').onchange=()=>{cancelSpeech();pausedClip=null;userPickedVoice=true;voiceFallbackActive=false;$('notice').textContent='';updateVoiceHint();if(isAIVoice())preloadClip('preview');else releaseVoicePack(null)};
+$('rate').onchange=()=>{const a=$('voiceAudio');if(a&&currentClip)a.playbackRate=audioRate()};
+$('start').onclick=()=>start();
+$('rest').onclick=()=>{if(state==='running'||state==='paused')return;
+  cancelSpeech();pausedClip=null;
+  isRest=!isRest;clearResidue();refreshPlan();
+  $('notice').textContent=isRest?'已切換為休息課（5 分鐘），準備好後按「開始休息」。':'已切回修煉課程。'};
+$('preview').onclick=()=>{
+  ensureAudio();loadVoices(); // 試聽前再抓一次，補上延遲載入的裝置聲音
+  speak('歡迎來到奇點，精神修煉。找一個舒適的姿勢，自然呼吸，保持放鬆。當你準備好，我們就慢慢開始。','preview');
+};
+$('pause').onclick=()=>state==='paused'?resume():pause();
+$('stop').onclick=()=>finish(false);
+$('repeat').onclick=()=>{
+  if(!run||phaseIndex<0)return;
+  if(state==='paused'){$('notice').textContent='暫停中，請按繼續。';return}
+  pausedClip=null;
+  speak(run.texts[phaseIndex],clipForPhase(phaseIndex));
+};
+$('quiet').onchange=()=>{if($('quiet').checked)cancelSpeech()};
+$('ambient').onchange=()=>{if($('ambient').checked){ensureAudio();if(state==='running')startAmbient()}else stopAmbient()};
+$('dimText').onchange=()=>{$('script').style.opacity=$('dimText').checked?.35:1};
+$('focusMode').onclick=()=>{
+  const on=document.body.classList.toggle('focus-mode');
+  $('focusMode').textContent=on?'離開專注模式':'專注模式';
+  $('focusMode').setAttribute('aria-pressed',on);
+  setTimeout(resizeCanvas,60);
+};
+$('studyDone').onclick=()=>{if(!test||!test.questions.length)return;$('studyControls').classList.add('hidden');test.start=performance.now();showQ()};
+$('newTest').onclick=newTest;
+$('save').onclick=save;
+$('export').onclick=exportLogs;
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&state==='running')pause();
+  else if(!document.hidden&&state==='paused')$('notice').textContent='頁面離開時已暫停，請按繼續。';
+});
+renderLogs();
+// PWA 離線支援：部署環境有 sw.js 時才註冊（例如 GitHub Pages）；
+// 沒有 sw.js 的環境（預覽頁面）安靜略過，不影響任何功能。
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener('load',()=>{
+    fetch('sw.js',{cache:'no-store'})
+      .then(r=>{if(r.ok)return navigator.serviceWorker.register('sw.js')})
+      .catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>
