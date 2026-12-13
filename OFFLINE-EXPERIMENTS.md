@@ -487,12 +487,17 @@ Cache Storage 快取。Cache Storage 以網域為單位共用，因此
 
 ### E4 發布流程沉澱：進行中（CI 已建立，待執行結果）
 
-- 已建立 `.github/workflows/ci.yml`，push main 與 PR 時自動檢查：
+- 已建立 `.github/workflows/ci.yml`（本機檔案），push main 與 PR 時自動檢查：
   JS 語法、secret scan、危險 API 掃描、六包語音存在、
   快取隔離守衛（`startsWith('singularity-')`）、相對路徑檢查。
 - 本機預跑相同檢查：語法全數 OK、secret scan clean、
   危險 API 0 命中、YAML 解析 OK。
-- 待辦：確認 GitHub Actions 首次執行結果；之後故意提交錯誤版本
+- 上傳受阻紀錄：2026-12-13 嘗試推送 workflow 檔案時 GitHub 回傳
+  403 Resource not accessible by integration，研判連接器未被授予
+  workflows 權限；其餘三個檔案已成功上傳。CI 檔案需由 repo 擁有者
+  在 GitHub 網頁新增 `.github/workflows/ci.yml`，或調整 GitHub App
+  權限後再推送。內容已隨執行報告提供給使用者。
+- 待辦：CI 檔案進入 repo 後確認首次執行結果；之後故意提交錯誤版本
   驗證 CI 會擋下（建議在測試分支做，不污染 main）。
 
 ### E5 可攜性演練：通過（文件重建）
