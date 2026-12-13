@@ -555,3 +555,8 @@ Cache Storage 快取。Cache Storage 以網域為單位共用，因此
   若分支保護生效，此 push 應被 GitHub 拒絕，本段將改經分支與
   Pull Request 進入 main；若本段直接出現在 main 且無 PR 紀錄，
   代表保護未生效，需要檢查設定。
+- 結果：直接 push 成功，commit `5b1adc76fb`。分支保護未擋下此操作，
+  E6 判定為未通過。可能原因：規則未套用到 main、管理員可繞過
+  （未勾選 Do not allow bypassing／Include administrators）、
+  或 Ruleset 處於 Evaluate 而非 Active。連接器以 repo 擁有者身分
+  操作，管理員繞過是最可能原因。修正設定後需重新測試。
