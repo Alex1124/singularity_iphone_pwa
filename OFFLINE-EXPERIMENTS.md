@@ -547,3 +547,11 @@ Cache Storage 快取。Cache Storage 以網域為單位共用，因此
 2. 在 GitHub 開啟 main 分支保護（E6），之後做違規測試。
 3. 下載一次 Muse 代理人資料匯出並保存（E5 殘留）。
 4. 匯出真實修煉日誌後進行 E7 本機分析。
+
+### E6 違規測試紀錄：2026-12-13
+
+- 使用者已在 GitHub 設定 main 分支保護。
+- 本段文字即為違規測試載體：維拉嘗試直接 push 到 main。
+  若分支保護生效，此 push 應被 GitHub 拒絕，本段將改經分支與
+  Pull Request 進入 main；若本段直接出現在 main 且無 PR 紀錄，
+  代表保護未生效，需要檢查設定。
