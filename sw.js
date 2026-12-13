@@ -4,10 +4,11 @@
    - AI 語音為依聲音分包的文字檔 assets/voice-<key>.js（base64），
      只快取「實際選用過」的聲音包（cache-first），不會一次下載六包。
    - HTML 採 network-first，部署新版後重新整理即可取得，離線時退回快取。
-   更新版本時請同步更改下方快取名稱。 */
+   更新版本時請同步更改下方快取名稱。
+   快取清理只刪除 singularity- 前綴的舊快取，不影響同網域其他專案。 */
 'use strict';
-const CORE_CACHE = 'singularity-core-20261213ver-v2';
-const VOICE_CACHE = 'singularity-voice-20261213ver-v2';
+const CORE_CACHE = 'singularity-core-20261213ver-v3';
+const VOICE_CACHE = 'singularity-voice-20261213ver-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -28,7 +29,7 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(
-        keys.filter(k => k !== CORE_CACHE && k !== VOICE_CACHE)
+        keys.filter(k => k.startsWith('singularity-') && k !== CORE_CACHE && k !== VOICE_CACHE)
             .map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
