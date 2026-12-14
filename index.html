@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b1018">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" id="themeColor" content="#0b1018">
+<script>try{var t=localStorage.getItem('singularity.theme.v1');if(['lemon','ember','sky'].indexOf(t)>=0){document.documentElement.setAttribute('data-theme',t);document.getElementById('themeColor').content={lemon:'#FFFDF0',ember:'#FFF6EC',sky:'#EEF6FF'}[t]}}catch(e){}</script>
 <meta name="description" content="奇點・精神修煉 20261213ver：20 課＋休息課、六種 AI 自然語音、3D 空間冥想動畫、試煉與本機修煉日誌。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
@@ -21,23 +22,71 @@
   --bg:#0b1018; --bg2:#131e2e; --panel:rgba(24,35,51,.82); --panel2:#111b27;
   --line:#324357; --fg:#eff5f9; --muted:#a7b7c9; --gold:#e6c98f; --gold2:#c9a45c;
   --green:#98d9c0; --cyan:#8fd3e8; --radius:20px;
+  --primary-bg:linear-gradient(180deg,#f0d5a0,var(--gold)); --primary-text:#1c2430;
+  --primary-shadow:0 4px 18px rgba(230,201,143,.25);
+  --glow1:#263b57; --glow2:rgba(143,211,232,.07); --glow3:rgba(230,201,143,.05);
+  --speaking-bg:rgba(230,201,143,.20); --speaking-fg:#fff3da;
+  --rest-bg:linear-gradient(180deg,#bfe6d4,#98d9c0); --rest-fg:#16302a;
+  --ax-x:#f0b46a; --ax-y:var(--cyan); --ax-z:var(--green);
+}
+/* 明亮主題：只改 UI 顏色，3D/2D 動畫區維持原樣不隨主題變色 */
+html[data-theme="lemon"]{
+  --bg:#FFFDF0; --bg2:#FFF4BF; --panel:rgba(255,255,255,.92); --panel2:#FFF4BF;
+  --line:#CFE0CE; --fg:#0B3D33; --muted:#3E6B5E; --gold:#0B7A67; --gold2:#0B7A67;
+  --green:#0B7A67; --cyan:#0B6BCB;
+  --primary-bg:#F7DC1F; --primary-text:#14342B; --primary-shadow:0 4px 18px rgba(247,220,31,.45);
+  --glow1:#FFF4BF; --glow2:rgba(11,122,103,.10); --glow3:rgba(247,220,31,.28);
+  --speaking-bg:rgba(247,220,31,.45); --speaking-fg:#0B3D33;
+  --rest-bg:#0B7A67; --rest-fg:#FFFFFF;
+  --ax-x:#A85B06; --ax-y:#0B6BCB; --ax-z:#0B7A67;
+}
+html[data-theme="ember"]{
+  --bg:#FFF6EC; --bg2:#FFE7D3; --panel:rgba(255,255,255,.92); --panel2:#FFE7D3;
+  --line:#EDD2BE; --fg:#38160A; --muted:#7A4630; --gold:#C93A08; --gold2:#C93A08;
+  --green:#0B7A67; --cyan:#14213D;
+  --primary-bg:#C93A08; --primary-text:#FFFFFF; --primary-shadow:0 4px 18px rgba(201,58,8,.32);
+  --glow1:#FFE7D3; --glow2:rgba(201,58,8,.10); --glow3:rgba(20,33,61,.08);
+  --speaking-bg:rgba(201,58,8,.16); --speaking-fg:#38160A;
+  --rest-bg:#14213D; --rest-fg:#FFFFFF;
+  --ax-x:#A85B06; --ax-y:#14213D; --ax-z:#0B7A67;
+}
+html[data-theme="sky"]{
+  --bg:#EEF6FF; --bg2:#FFF4BF; --panel:rgba(255,255,255,.92); --panel2:#DEEDFC;
+  --line:#C4D9F0; --fg:#0A2A4A; --muted:#3D5A7A; --gold:#0B6BCB; --gold2:#0B6BCB;
+  --green:#0B7A67; --cyan:#0B6BCB;
+  --primary-bg:#F7DC1F; --primary-text:#0A2A4A; --primary-shadow:0 4px 18px rgba(247,220,31,.45);
+  --glow1:#DEEDFC; --glow2:rgba(11,107,203,.12); --glow3:rgba(247,220,31,.28);
+  --speaking-bg:rgba(247,220,31,.45); --speaking-fg:#0A2A4A;
+  --rest-bg:#0B6BCB; --rest-fg:#FFFFFF;
+  --ax-x:#A85B06; --ax-y:#0B6BCB; --ax-z:#0B7A67;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--fg);font:16px/1.65 "PingFang TC","Noto Sans TC","Microsoft JhengHei",-apple-system,BlinkMacSystemFont,sans-serif;
   background:
-    radial-gradient(ellipse 90% 55% at 50% -5%, #263b57 0%, transparent 60%),
-    radial-gradient(ellipse 60% 40% at 85% 30%, rgba(143,211,232,.07) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 40% at 10% 70%, rgba(230,201,143,.05) 0%, transparent 60%),
+    radial-gradient(ellipse 90% 55% at 50% -5%, var(--glow1) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 85% 30%, var(--glow2) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 10% 70%, var(--glow3) 0%, transparent 60%),
     var(--bg);
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   min-height:100vh}
 main{max-width:680px;margin:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 40px}
 header{text-align:center;padding:6px 0 2px}
 .sigil{width:62px;height:62px;display:block;margin:auto;filter:drop-shadow(0 0 14px rgba(230,201,143,.45))}
+.sigil g{stroke:var(--gold)}
+.sigil>circle{fill:var(--gold)}
 .eyebrow{color:var(--gold);font-size:11px;letter-spacing:.34em;margin-top:8px}
 h1{font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;font-size:30px;letter-spacing:.14em;margin:4px 0 2px;font-weight:700}
 .tagline{color:var(--muted);margin:0;font-size:14px;letter-spacing:.18em}
+.theme-switch{margin:14px auto 2px;max-width:560px}
+.theme-switch .theme-label{color:var(--muted);font-size:12px;letter-spacing:.24em;margin-bottom:7px}
+.theme-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.theme-btn{min-height:52px;padding:7px 4px;font-size:13px;line-height:1.35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.theme-btn .dots{display:flex}
+.theme-btn .dots i{width:15px;height:15px;border-radius:50%;border:1.5px solid rgba(128,128,128,.45)}
+.theme-btn .dots i+i{margin-left:-6px}
+.theme-btn[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 1.5px var(--gold)}
+@media (max-width:420px){.theme-row{grid-template-columns:repeat(2,1fr)}}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:16px 0;backdrop-filter:blur(6px)}
 h2{font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;font-size:19px;margin:0 0 6px;letter-spacing:.06em}
 p{margin:8px 0}
@@ -49,7 +98,7 @@ button{cursor:pointer;touch-action:manipulation;font-weight:600;transition:filte
 button:active{transform:scale(.985)}
 button:disabled{opacity:.38;cursor:default;transform:none}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.primary{background:linear-gradient(180deg,#f0d5a0,var(--gold));color:#1c2430;border:none;box-shadow:0 4px 18px rgba(230,201,143,.25)}
+.primary{background:var(--primary-bg);color:var(--primary-text);border:none;box-shadow:var(--primary-shadow)}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row>*{flex:1;min-width:0}
 .smallbtn{font-size:13px;min-height:44px}
@@ -67,18 +116,18 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .space-controls .zoom{flex:0 0 40px;font-size:18px}
 .space-controls button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
 .axis-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:7px;font-size:12px;color:var(--muted)}
-.axis-legend .ax-x{color:#f0b46a}.axis-legend .ax-y{color:var(--cyan)}.axis-legend .ax-z{color:var(--green)}
-.stage-ui{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 16px;pointer-events:none;background:linear-gradient(transparent,rgba(6,10,16,.72))}
-.phase-name{color:var(--gold);font-size:13px;letter-spacing:.1em;white-space:nowrap}
+.axis-legend .ax-x{color:var(--ax-x)}.axis-legend .ax-y{color:var(--ax-y)}.axis-legend .ax-z{color:var(--ax-z)}
+.stage-ui{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 16px;pointer-events:none;background:linear-gradient(transparent,rgba(6,10,16,.72));color:#eff5f9}
+.phase-name{color:#e6c98f;font-size:13px;letter-spacing:.1em;white-space:nowrap}
 .clock{font-size:34px;font-variant-numeric:tabular-nums;font-weight:600;line-height:1.1}
-.phase-time{color:var(--muted);font-size:12px;text-align:right;max-width:52%}
+.phase-time{color:#a7b7c9;font-size:12px;text-align:right;max-width:52%}
 .breath-cue{position:absolute;top:14px;left:0;right:0;text-align:center;pointer-events:none;color:rgba(239,245,249,.92);font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;font-size:17px;letter-spacing:.5em;text-indent:.5em;text-shadow:0 1px 12px rgba(0,0,0,.8);opacity:0;transition:opacity .6s}
 .breath-cue.on{opacity:1}
 .subtitle{position:absolute;left:16px;right:16px;bottom:74px;text-align:center;pointer-events:none;
   font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;font-size:19px;line-height:1.6;color:#fff6e0;
   text-shadow:0 1px 14px rgba(0,0,0,.9),0 0 34px rgba(0,0,0,.7);opacity:0;transition:opacity .9s}
 .subtitle.on{opacity:1}
-.rest-on{background:linear-gradient(180deg,#bfe6d4,#98d9c0)!important;color:#16302a!important;border:none}
+.rest-on{background:var(--rest-bg)!important;color:var(--rest-fg)!important;border:none}
 .wake-note{font-size:12px;color:var(--muted);margin-top:2px;min-height:18px}
 .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:12px 0 4px}
 .chips span{height:4px;border-radius:5px;background:var(--line);transition:background .4s}
@@ -86,9 +135,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .chips .active{background:var(--gold);box-shadow:0 0 8px rgba(230,201,143,.7)}
 .chip-labels{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;white-space:nowrap}
 .chip-labels .active{color:var(--gold)}
-.script{min-height:86px;background:var(--panel2);border:1px solid #22334a;border-radius:12px;padding:14px 16px;font-size:17px;line-height:1.9}
+.script{min-height:86px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:17px;line-height:1.9}
 .script .sent{border-radius:6px;padding:1px 2px;transition:background .3s,color .3s}
-.script .sent.speaking{background:rgba(230,201,143,.20);color:#fff3da}
+.script .sent.speaking{background:var(--speaking-bg);color:var(--speaking-fg)}
 .script .sent.spoken{color:var(--muted)}
 .notice{color:var(--gold);font-size:13px;min-height:22px;margin-top:6px}
 .check{display:flex;gap:10px;align-items:center;min-height:44px;margin:2px 0;cursor:pointer;color:var(--fg);font-size:15px}
@@ -104,7 +153,7 @@ summary{cursor:pointer;color:var(--gold);min-height:44px;display:flex;align-item
 .answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .answers button{min-height:52px;font-size:16px}
 .study-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
-.study-grid div{background:var(--panel2);border:1px solid #22334a;border-radius:10px;padding:10px;text-align:center;font-size:16px}
+.study-grid div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-size:16px}
 .study-grid small{display:block;color:var(--gold);font-size:11px;letter-spacing:.1em}
 .voice-hint{font-size:12px;color:var(--green);margin-top:5px;min-height:18px}
 .voice-note{font-size:12px;color:var(--muted);line-height:1.7;margin:4px 0 0}
@@ -135,6 +184,15 @@ body.focus-mode .stage canvas{max-height:min(78vh,720px)}
   <div class="eyebrow">SINGULARITY · 20261213ver</div>
   <h1>奇點・精神修煉</h1>
   <p class="tagline">構建 · 覺察 · 驗證 · 歸一</p>
+  <div class="theme-switch" role="group" aria-label="介面風格">
+    <div class="theme-label">介面風格</div>
+    <div class="theme-row">
+      <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="true"><span class="dots"><i style="background:#0b1018"></i><i style="background:#e6c98f"></i></span>原風格</button>
+      <button type="button" class="theme-btn" data-theme-choice="lemon" aria-pressed="false"><span class="dots"><i style="background:#F7DC1F"></i><i style="background:#0B7A67"></i></span>檸檬晴空</button>
+      <button type="button" class="theme-btn" data-theme-choice="ember" aria-pressed="false"><span class="dots"><i style="background:#C93A08"></i><i style="background:#14213D"></i></span>紅橘暖陽</button>
+      <button type="button" class="theme-btn" data-theme-choice="sky" aria-pressed="false"><span class="dots"><i style="background:#0B6BCB"></i><i style="background:#F7DC1F"></i></span>晴空檸檬</button>
+    </div>
+  </div>
 </header>
 
 <section class="panel hide-in-focus" aria-label="選擇修煉課程">
@@ -2154,6 +2212,24 @@ document.addEventListener('visibilitychange',()=>{
   else if(!document.hidden&&state==='paused')$('notice').textContent='頁面離開時已暫停，請按繼續。';
 });
 renderLogs();
+// 介面風格切換：只改 UI 顏色，3D/2D 動畫維持原樣；不影響課程與語音
+(function(){
+  var THEMES={dark:'#0b1018',lemon:'#FFFDF0',ember:'#FFF6EC',sky:'#EEF6FF'};
+  function current(){var t=document.documentElement.getAttribute('data-theme');return THEMES.hasOwnProperty(t)?t:'dark'}
+  function paint(){var cur=current();document.querySelectorAll('[data-theme-choice]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-theme-choice')===cur?'true':'false')})}
+  function apply(name){
+    if(!THEMES.hasOwnProperty(name))name='dark';
+    if(name==='dark')document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme',name);
+    var meta=document.getElementById('themeColor');if(meta)meta.content=THEMES[name];
+    try{localStorage.setItem('singularity.theme.v1',name)}catch(e){}
+    paint();
+  }
+  document.querySelectorAll('[data-theme-choice]').forEach(function(b){
+    b.addEventListener('click',function(){apply(b.getAttribute('data-theme-choice'))});
+  });
+  paint();
+})();
 // PWA 離線支援：部署環境有 sw.js 時才註冊（例如 GitHub Pages）；
 // 沒有 sw.js 的環境（預覽頁面）安靜略過，不影響任何功能。
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
