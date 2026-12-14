@@ -102,6 +102,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row>*{flex:1;min-width:0}
 .smallbtn{font-size:13px;min-height:44px}
+.field-label{display:block;color:var(--muted);font-size:13px;margin:12px 0 5px}
+.scale-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px}
+.scale-btn{min-height:44px;padding:6px 0;font-size:15px;font-variant-numeric:tabular-nums}
+.scale-btn[aria-pressed="true"]{background:var(--primary-bg);color:var(--primary-text);border-color:var(--gold);box-shadow:0 0 0 1.5px var(--gold)}
 /* ---- meditation stage ---- */
 .stage{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 46%,#1b2c44 0%,#0d1624 62%,#090f18 100%);border:1px solid #2b3d55}
 .stage canvas{display:block;width:100%;aspect-ratio:1/1;max-height:540px}
@@ -295,10 +299,10 @@ body.focus-mode .stage canvas{max-height:min(78vh,720px)}
   <h2>修煉日誌</h2>
   <p class="muted" id="logContext">可在練習結束後填寫；測驗結果會在完成時帶入。</p>
   <p class="muted" id="logStats"></p>
-  <div class="row">
-    <div><label for="focus">專注程度（0–10）</label><input id="focus" type="number" min="0" max="10" value="5" inputmode="numeric"></div>
-    <div><label for="comfort">不適程度（0–10）</label><input id="comfort" type="number" min="0" max="10" value="0" inputmode="numeric"></div>
-  </div>
+  <span class="field-label" id="focusLabel">專注程度（0–10）</span>
+  <div class="scale-row" role="group" aria-labelledby="focusLabel"><button type="button" class="scale-btn" data-scale="focus" data-value="0" aria-pressed="false" aria-label="0">0</button><button type="button" class="scale-btn" data-scale="focus" data-value="1" aria-pressed="false" aria-label="1">1</button><button type="button" class="scale-btn" data-scale="focus" data-value="2" aria-pressed="false" aria-label="2">2</button><button type="button" class="scale-btn" data-scale="focus" data-value="3" aria-pressed="false" aria-label="3">3</button><button type="button" class="scale-btn" data-scale="focus" data-value="4" aria-pressed="false" aria-label="4">4</button><button type="button" class="scale-btn" data-scale="focus" data-value="5" aria-pressed="true" aria-label="5">5</button><button type="button" class="scale-btn" data-scale="focus" data-value="6" aria-pressed="false" aria-label="6">6</button><button type="button" class="scale-btn" data-scale="focus" data-value="7" aria-pressed="false" aria-label="7">7</button><button type="button" class="scale-btn" data-scale="focus" data-value="8" aria-pressed="false" aria-label="8">8</button><button type="button" class="scale-btn" data-scale="focus" data-value="9" aria-pressed="false" aria-label="9">9</button><button type="button" class="scale-btn" data-scale="focus" data-value="10" aria-pressed="false" aria-label="10">10</button></div>
+  <span class="field-label" id="comfortLabel">不適程度（0–10）</span>
+  <div class="scale-row" role="group" aria-labelledby="comfortLabel"><button type="button" class="scale-btn" data-scale="comfort" data-value="0" aria-pressed="true" aria-label="0">0</button><button type="button" class="scale-btn" data-scale="comfort" data-value="1" aria-pressed="false" aria-label="1">1</button><button type="button" class="scale-btn" data-scale="comfort" data-value="2" aria-pressed="false" aria-label="2">2</button><button type="button" class="scale-btn" data-scale="comfort" data-value="3" aria-pressed="false" aria-label="3">3</button><button type="button" class="scale-btn" data-scale="comfort" data-value="4" aria-pressed="false" aria-label="4">4</button><button type="button" class="scale-btn" data-scale="comfort" data-value="5" aria-pressed="false" aria-label="5">5</button><button type="button" class="scale-btn" data-scale="comfort" data-value="6" aria-pressed="false" aria-label="6">6</button><button type="button" class="scale-btn" data-scale="comfort" data-value="7" aria-pressed="false" aria-label="7">7</button><button type="button" class="scale-btn" data-scale="comfort" data-value="8" aria-pressed="false" aria-label="8">8</button><button type="button" class="scale-btn" data-scale="comfort" data-value="9" aria-pressed="false" aria-label="9">9</button><button type="button" class="scale-btn" data-scale="comfort" data-value="10" aria-pressed="false" aria-label="10">10</button></div>
   <label for="notes">發現、失敗原因與下次調整</label>
   <textarea id="notes" rows="3" maxlength="2000" placeholder="例如：前後方向容易混淆，下次只練 Z 軸。"></textarea>
   <p class="muted">日誌保存在這台裝置的瀏覽器中，與同一網域的其他網頁共享儲存空間，請勿寫入敏感內容；重要紀錄請定期匯出備份。</p>
@@ -2091,6 +2095,16 @@ function answer(v,btn){
 }
 
 /* ================= 日誌 ================= */
+const scaleValues={focus:5,comfort:0};
+function setScale(id,v){
+  v=Math.min(10,Math.max(0,Math.round(+v||0)));
+  scaleValues[id]=v;
+  document.querySelectorAll('.scale-btn[data-scale="'+id+'"]').forEach(b=>
+    b.setAttribute('aria-pressed',+b.dataset.value===v?'true':'false'));
+}
+document.querySelectorAll('.scale-btn').forEach(b=>
+  b.addEventListener('click',()=>setScale(b.dataset.scale,+b.dataset.value)));
+setScale('focus',scaleValues.focus);setScale('comfort',scaleValues.comfort);
 function sanitizeLog(x){
   if(!x||typeof x!=='object')return null;
   const num=(v,lo,hi)=>{v=+v;return isFinite(v)?Math.min(hi,Math.max(lo,v)):lo};
@@ -2137,10 +2151,8 @@ function renderLogs(){
 }
 function save(){
   if(!canLog||!run)return;
-  for(const id of['focus','comfort'])
-    if($(id).value===''||!$(id).checkValidity()){$(id).reportValidity();return}
   const entry={date:run.date,rank:run.rank,name:run.name,seconds:run.seconds,
-    completed:run.completed,focus:Math.min(10,Math.max(0,+$('focus').value||0)),comfort:Math.min(10,Math.max(0,+$('comfort').value||0)),
+    completed:run.completed,focus:scaleValues.focus,comfort:scaleValues.comfort,
     notes:$('notes').value.slice(0,2000),test:testResult};
   try{
     localStorage.setItem('singularity.logs.v1',JSON.stringify([entry,...readLogs()]));
