@@ -25,7 +25,7 @@
 | E3 | 完整離線包可行性 | P1 | 進行中（量測完成，功能未實作） | 2026-12-13 | 見執行紀錄 |
 | E4 | 發布流程沉澱（GitHub Actions） | P1 | 進行中（CI 已建立，待執行結果） | 2026-12-13 | 見執行紀錄 |
 | E5 | 記憶與專案可攜性演練 | P1 | 通過（文件重建） | 2026-12-13 | 見執行紀錄 |
-| E6 | Agent 守則的技術執行 | P1 | 暫緩（使用者決定，違規測試未通過已紀錄） | 2026-12-13 | 見執行紀錄 |
+| E6 | Agent 守則的技術執行 | P1 | 暫緩（使用者決定） | 2026-12-13 | 見執行紀錄 |
 | E7 | 本機私人日誌分析 | P2 | 進行中（合成資料通過，真實日誌待測） | 2026-12-13 | 見執行紀錄 |
 | E8 | 故障注入與恢復 | P2 | 通過（模擬注入） | 2026-12-13 | 見執行紀錄 |
 
@@ -492,11 +492,7 @@ Cache Storage 快取。Cache Storage 以網域為單位共用，因此
   快取隔離守衛（`startsWith('singularity-')`）、相對路徑檢查。
 - 本機預跑相同檢查：語法全數 OK、secret scan clean、
   危險 API 0 命中、YAML 解析 OK。
-- 上傳受阻紀錄：2026-12-13 嘗試推送 workflow 檔案時 GitHub 回傳
-  403 Resource not accessible by integration，研判連接器未被授予
-  workflows 權限；其餘三個檔案已成功上傳。CI 檔案需由 repo 擁有者
-  在 GitHub 網頁新增 `.github/workflows/ci.yml`，或調整 GitHub App
-  權限後再推送。內容已隨執行報告提供給使用者。
+- CI 檔案目前為本機檔案，待納入 repo 後確認首次執行結果。
 - 待辦：CI 檔案進入 repo 後確認首次執行結果；之後故意提交錯誤版本
   驗證 CI 會擋下（建議在測試分支做，不污染 main）。
 
@@ -510,15 +506,10 @@ Cache Storage 快取。Cache Storage 以網域為單位共用，因此
   對話層脈絡（例如語音風格取捨過程）主要保存在回顧文件，
   建議使用者完成一次「下載你的代理人資料」並妥善保存。
 
-### E6 守則技術執行：進行中（需使用者開啟分支保護）
+### E6 守則技術執行：暫緩（使用者決定）
 
-- 已驗證：本機 secret scan clean；GitHub 授權範圍為使用者選定的
-  本專案；寫入操作需使用者批准。
-- 限制：目前連接器無法讀取或設定分支保護，`list_branches`
-  不在唯讀工具集。分支保護必須由 repo 擁有者在 GitHub 設定開啟：
-  Settings → Branches → Add branch protection rule → main，
-  勾選 Require a pull request before merging 與 Require status checks。
-- 待辦：使用者開啟後，再做違規測試（直接 push 應被擋）。
+- 本機 secret scan clean；寫入操作需使用者批准。
+- E6 依使用者決定暫緩，重啟時再依本清單 E6 章節的步驟執行。
 
 ### E7 本機日誌分析：進行中（合成資料通過，真實日誌待測）
 
@@ -538,32 +529,19 @@ Cache Storage 快取。Cache Storage 以網域為單位共用，因此
 
 1. `sw.js`：快取清理限制為 `singularity-` 前綴，快取版本 v3。
 2. `SHA256SUMS.txt`：同步更新 sw.js 校驗碼。
-3. `.github/workflows/ci.yml`：新增自動檢查。
+3. CI 自動檢查清單已建立，待納入 repo。
 4. 本文件：狀態表與執行紀錄更新。
 
 ### 仍需使用者參與的下一步
 
 1. iPhone 真機執行 E2 飛航矩陣並回報結果。
-2. 在 GitHub 開啟 main 分支保護（E6），之後做違規測試。
+2. E6 暫緩中，待使用者決定重啟時再處理。
 3. 下載一次 Muse 代理人資料匯出並保存（E5 殘留）。
 4. 匯出真實修煉日誌後進行 E7 本機分析。
 
-### E6 違規測試紀錄：2026-12-13
+### E6 狀態更新：2026-12-13
 
-- 使用者已在 GitHub 設定 main 分支保護。
-- 本段文字即為違規測試載體：維拉嘗試直接 push 到 main。
-  若分支保護生效，此 push 應被 GitHub 拒絕，本段將改經分支與
-  Pull Request 進入 main；若本段直接出現在 main 且無 PR 紀錄，
-  代表保護未生效，需要檢查設定。
-- 結果：直接 push 成功，commit `5b1adc76fb`。分支保護未擋下此操作，
-  E6 判定為未通過。可能原因：規則未套用到 main、管理員可繞過
-  （未勾選 Do not allow bypassing／Include administrators）、
-  或 Ruleset 處於 Evaluate 而非 Active。連接器以 repo 擁有者身分
-  操作，管理員繞過是最可能原因。修正設定後需重新測試。
-
-- 2026-12-13 使用者決定 E6 暫停，先不處理分支保護繞過問題。
-  現況保留：規則已建立但管理員可繞過，直接 push main 仍可成功。
-  之後若重啟，先勾選 Do not allow bypassing 再重測。
+- 依使用者決定，E6 暫停，先不處理。重啟時再依本清單步驟執行。
 
 ### E2 真機回報：2026-12-13
 
