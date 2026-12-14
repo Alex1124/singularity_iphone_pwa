@@ -94,8 +94,8 @@ small,.muted{color:var(--muted);font-size:13px}
 label{display:block;color:var(--muted);font-size:13px;margin:12px 0 5px}
 select,input,textarea,button{font:inherit;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);padding:10px 12px}
 select,input,textarea{width:100%}
-button{cursor:pointer;touch-action:manipulation;font-weight:600;transition:filter .15s,transform .1s}
-button:active{transform:scale(.985)}
+button{cursor:pointer;touch-action:manipulation;font-weight:600;-webkit-tap-highlight-color:transparent;transition:filter .15s,transform .09s ease-out}
+button:active:not(:disabled){transform:scale(.965)}
 button:disabled{opacity:.38;cursor:default;transform:none}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .primary{background:var(--primary-bg);color:var(--primary-text);border:none;box-shadow:var(--primary-shadow)}
@@ -178,7 +178,7 @@ body.focus-mode .stage canvas{max-height:min(78vh,720px)}
   .toggles{grid-template-columns:1fr}
   .script{font-size:16px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none}button:active:not(:disabled){transform:none}}
 </style>
 </head>
 <body>
