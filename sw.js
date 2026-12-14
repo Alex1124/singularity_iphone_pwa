@@ -7,8 +7,8 @@
    更新版本時請同步更改下方快取名稱。
    快取清理只刪除 singularity- 前綴的舊快取，不影響同網域其他專案。 */
 'use strict';
-const CORE_CACHE = 'singularity-core-20261213ver-v3';
-const VOICE_CACHE = 'singularity-voice-20261213ver-v3';
+const CORE_CACHE = 'singularity-core-20261213ver-v4';
+const VOICE_CACHE = 'singularity-voice-20261213ver-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
